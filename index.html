@@ -27,6 +27,9 @@ dialog{width:min(650px,100% - 1.5rem);max-height:90dvh;border:1px solid var(--li
 .family-moment .muted{margin-top:.55rem;color:#6b5141}
 .family-moment figure{margin:.75rem 0 0}
 .family-moment figcaption{margin-top:.35rem;color:#6b5141}
+.family-voices{margin-top:.85rem}
+.family-voices label{margin:.6rem 0}
+.family-voices audio{display:block;width:100%}
 .family-mood{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin:.6rem 0 .85rem}
 .family-mood .tag{background:#fff1e3;color:#6b3b24}
 .guide-video{display:block;width:100%;aspect-ratio:16/9;margin:1rem 0 .55rem;background:#153b38;border-radius:12px}
@@ -721,6 +724,21 @@ function renderJournal(parent,v,interactive,demo=false){
       photo.loading='lazy';
       figure.append(photo,node('figcaption','模擬活動照片｜午後音樂活動'));
       moment.append(figure);
+      const voices=node('section','','family-voices');
+      voices.append(node('h3','聽聽家人的聲音'));
+      for(const number of [1,2]){
+        const title='語音 '+number;
+        const label=node('div');
+        const caption=node('p',title,'muted');
+        const player=node('audio');
+        player.controls=true;
+        player.preload='none';
+        player.src='./family-voice-'+number+'.m4a';
+        player.setAttribute('aria-label',title);
+        label.append(caption,player);
+        voices.append(label);
+      }
+      moment.append(voices);
     }
     attach(moment,'photo',v.photo);attach(moment,'audio',v.audio);
     if(interactive){
@@ -1098,6 +1116,7 @@ $('publish').onclick=()=>{
 };
 function switchView(next){
   stopSummarySpeech();
+  $('family-content').querySelectorAll('.family-voices audio').forEach(player=>player.pause());
   view=next;
   for(const key of ['staff','family','audit']){
     $(key).hidden=key!==view;
@@ -1109,6 +1128,12 @@ function switchView(next){
   if(view==='audit')renderAudit();
   window.scrollTo(0,0);
 }
+$('family-content').addEventListener('play',event=>{
+  if(event.target.tagName!=='AUDIO')return;
+  $('family-content').querySelectorAll('audio').forEach(player=>{
+    if(player!==event.target)player.pause();
+  });
+},true);
 for(const control of document.querySelectorAll('[data-view]'))control.onclick=()=>switchView(control.dataset.view);
 for(const [who,person] of Object.entries(people)){
   const option=node('option',person.name+' · '+person.code);
@@ -1134,3 +1159,4 @@ if(!storageAvailable)notify('此瀏覽器無法讀取本機儲存，請使用虛
 </script>
 </body>
 </html>
+
