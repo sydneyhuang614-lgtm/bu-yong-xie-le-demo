@@ -1,9 +1,1124 @@
 <!doctype html>
 <html lang="zh-Hant">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="0; url=https://bu-yong-xie-le.sydneyhuang614.chatgpt.site/?demo=family">
-<title>簿用寫了｜家屬端</title>
-<h1>簿用寫了｜家屬端</h1>
-<p><a href="https://bu-yong-xie-le.sydneyhuang614.chatgpt.site/?demo=family">開啟家屬端展示</a></p>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>簿用寫了｜智慧電子聯絡簿</title>
+<style>
+:root{font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;color:#142337;background:#f1f6fa;--ink:#142337;--muted:#516477;--line:#cedce7;--primary:#075c69;--blue:#173d89;--paper:#fff;--focus:#1559c0}
+*{box-sizing:border-box}body{margin:0;line-height:1.65}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.35}h2{font-size:1.18em}h3{font-size:1em}p+p{margin-top:.55rem}
+header.top{background:#fff;border-bottom:1px solid var(--line)}.wrap{width:min(1160px,100% - 2rem);margin:auto}.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;padding:.85rem 0}.brand{display:flex;align-items:center;gap:.6rem}.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#075c69;color:white;font-size:1.25rem}.brand strong,.brand small{display:block;line-height:1.35}.brand small,.muted{color:var(--muted)}.tag{display:inline-block;padding:.18rem .56rem;background:#e1f1f0;color:#07505b;border-radius:8px;font-size:.85em;font-weight:700}.warn{background:#fff1db;color:#804306}
+nav,.row,.between{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}.between{justify-content:space-between}nav button[aria-current=page],button[aria-pressed=true]{background:#dff1f0;border-color:#29828a;color:#074f59}
+main{padding:1.35rem 0 3rem}.hero{background:linear-gradient(115deg,#07626a,#173d89);color:white;padding:1.3rem 1.45rem;border-radius:16px;margin-bottom:1rem}.hero p{margin-top:.4rem;color:#edf8ff}.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1rem;align-items:start}.family{max-width:760px;margin:auto}.card{min-width:0;background:var(--paper);border:1px solid var(--line);padding:1rem 1.12rem;border-radius:15px;margin-bottom:.85rem;box-shadow:0 2px 12px #1c3f5610}.card h2{margin-bottom:.55rem}.card h3{margin-bottom:.3rem}.card p{overflow-wrap:anywhere}
+.note,.record{border:1px solid var(--line);background:#f3f8fb;border-radius:12px;padding:.7rem .8rem;margin:.65rem 0}.notice{border-inline-start:4px solid #b36a13}.story{border-inline-start:4px solid #15807d}.story .storytext{font-size:1.08em;white-space:pre-wrap}.actiontext{white-space:pre-wrap}.summary{white-space:pre-wrap}.group{margin:.8rem 0}.spaced{margin-top:.65rem}
+label{display:grid;gap:.24rem;font-weight:650;margin:.65rem 0}.check{display:flex;align-items:center;gap:.5rem;min-height:44px}.check input{width:20px;height:20px;min-height:0}
+input,textarea,select,button{font:inherit;color:inherit}input,textarea,select{min-height:44px;width:100%;min-width:0;border-radius:10px;padding:.47rem .62rem;border:1px solid #9db0c3;background:white}textarea{resize:vertical;min-height:74px}button{min-height:44px;min-width:44px;border-radius:11px;border:1px solid #9db0c3;background:white;padding:.38rem .72rem;cursor:pointer;font-weight:700}button:hover:not(:disabled){border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}button:disabled{opacity:.55;cursor:not-allowed}.primary{background:var(--primary);border-color:var(--primary);color:white}.danger{color:#8f2732}.size{font-size:1.22rem}.size button,.size input,.size select{font-size:1em}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem .7rem}.triple{grid-template-columns:repeat(3,minmax(0,1fr))}.people button{text-align:left;flex:1}.people small{display:block;color:var(--muted)}dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.25rem .65rem}dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}details{padding:.45rem 0}summary{cursor:pointer;color:var(--primary);font-weight:750;min-height:44px;padding:.5rem 0}img{display:block;max-width:100%;max-height:330px;object-fit:contain;border-radius:10px}audio{max-width:100%}.toast{position:fixed;bottom:.75rem;right:.75rem;z-index:5;background:#18364d;color:#fff;padding:.65rem .85rem;border-radius:10px;max-width:calc(100% - 1.5rem)}.toast.alert{background:#842a34}
+dialog{width:min(650px,100% - 1.5rem);max-height:90dvh;border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;color:var(--ink);overflow:auto}dialog::backdrop{background:#13263aa8}dialog .card{box-shadow:none}.footer{margin-top:1rem;color:var(--muted);font-size:.88em}[hidden]{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{width:calc(100% - 1.25rem)}.hero{padding:1rem}.top nav{width:100%}.top nav button{flex:1}.card{padding:.8rem}.triple{grid-template-columns:1fr 1fr}.triple label:last-child{grid-column:1/-1}}
+@media(max-width:380px){.top nav{gap:.3rem}.top nav button{padding-inline:.35rem}dl{grid-template-columns:1fr;gap:.15rem}dd{margin-bottom:.4rem}}
+.flagged{background:#fff0f1;color:#882339;border:1px solid #bd5266;font-weight:700}
+.cleared{background:#e4f5eb;color:#145634;border:1px solid #6ea986;font-weight:700}
+.measurement-statuses{margin:.6rem 0;gap:.45rem}
+#family .hero{background:linear-gradient(115deg,#28574e,#174956)}
+.family-moment{margin:0 0 .9rem;padding:.85rem 1rem;border:1px solid #e5c8ad;border-inline-start:4px solid #bc704b;border-radius:12px;background:#fff5e9;color:#493427}
+.family-moment h3{color:#75442e}
+.family-moment .storytext{font-size:1.08em;white-space:pre-wrap}
+.family-moment .muted{margin-top:.55rem;color:#6b5141}
+.family-moment figure{margin:.75rem 0 0}
+.family-moment figcaption{margin-top:.35rem;color:#6b5141}
+.guide-video{display:block;width:100%;aspect-ratio:16/9;margin:1rem 0 .55rem;background:#153b38;border-radius:12px}
+.guide-step{margin-top:.85rem}
+.guide-step h3{margin:.15rem 0}
+.number-stepper{position:relative;display:block}.number-stepper input{padding-inline-end:3rem;min-height:58px;appearance:textfield}.number-stepper input::-webkit-inner-spin-button,.number-stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.stepper-arrows{position:absolute;inset:3px 3px 3px auto;display:grid;grid-template-rows:1fr 1fr;gap:1px;width:38px}.stepper-arrows button{display:grid;place-items:center;min-height:0;min-width:0;padding:0;border:0;border-radius:5px;background:#eaf3f8;color:#215568;font-size:.8rem}.stepper-arrows button:hover{background:#d7e8f0}
+#bp-time,#temp-time{min-height:58px}
+.hero button{color:var(--ink)}.guide-steps{padding-inline-start:1.5rem}.guide-steps li{margin:.55rem 0}
+.text-settings{margin-inline-start:auto}.text-settings button{white-space:nowrap}.speech-controls audio{width:100%;margin-top:.55rem}
+header.top .wrap nav{order:1}@media(min-width:761px){header.top .wrap nav{order:0;margin-inline-start:auto}.text-settings{order:1;margin-inline-start:0}}
+</style>
+<meta name="care-sync-origin" content="https://bu-yong-xie-le-sync.pages.dev">
+<script defer src="./sync-client.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="brand"><span class="mark" aria-hidden="true">冊</span><div><strong>簿用寫了</strong><small>高效顧 · 智慧電子聯絡簿</small></div><span class="tag">虛構資料示範</span></div>
+ <nav aria-label="示範角色切換"><button id="tab-staff" type="button" data-view="staff" aria-current="page">場域人員端</button><button id="tab-family" type="button" data-view="family">家屬端</button><button id="tab-audit" type="button" data-view="audit">發布紀錄</button></nav>
+ <div class="text-settings row" role="group" aria-label="文字大小"><button id="text-smaller" type="button" aria-label="縮小文字">A−</button><button id="text-reset" type="button" aria-label="恢復標準字級">100%</button><button id="text-larger" type="button" aria-label="放大文字">A＋</button></div>
+</div></header>
+<main class="wrap">
+<section id="staff">
+ <div class="hero"><div class="between"><div><h1>今日照顧紀錄</h1><p>選擇長輩，完成紀錄後核對收件人與內容，再發布給家屬。</p></div><button id="guide-staff" type="button">操作教學</button></div></div>
+ <div class="grid">
+ <div>
+  <section class="card"><div class="between"><h2>選擇長輩</h2><span id="staff-date" class="tag"></span></div><label>長輩姓名與案號<select id="people"></select></label><p id="active" class="note"></p></section>
+  <form id="care" class="card">
+   <h2>照顧紀錄</h2>
+   <div class="group"><h3>飲水</h3><p id="water-total" class="muted"></p><div class="row spaced"><button type="button" data-water="100">＋100 mL</button><button type="button" data-water="150">＋150 mL</button></div><div class="cols"><label>自訂飲水量（mL）<input id="water-custom" type="number" min="1" max="9999" inputmode="numeric"></label><div class="row"><button id="add-water" type="button">新增飲水</button></div></div><div id="water-records"></div></div>
+   <p id="range-alert" role="status" class="note flagged" hidden></p>
+   <div class="group note">
+    <div class="between"><h3>血壓量測</h3><span id="bp-status" class="tag" aria-live="polite">待量測</span></div>
+    <button id="quick-bp" type="button" aria-label="血壓：已量測・無需追蹤">已量測・無需追蹤</button>
+    <div id="bp-controls">
+     <div id="bp-follow" class="note" hidden><p id="bp-original"></p><label>血壓複測後續處理<textarea id="bp-action" maxlength="280" placeholder="記下中心已採取或安排的處理"></textarea></label><label>需要家屬做什麼？（選填）<input id="bp-family-action" maxlength="180" placeholder="留空會顯示「目前無需家屬處理」"></label><button id="cancel-bp-retest" type="button">取消血壓複測</button></div>
+     <div class="cols triple">
+      <div><label for="sys">收縮壓（mmHg）</label><div class="number-stepper"><input id="sys" type="number" min="1" max="999" inputmode="numeric"><span class="stepper-arrows"><button type="button" data-step="sys:1" aria-label="收縮壓加 1">▲</button><button type="button" data-step="sys:-1" aria-label="收縮壓減 1">▼</button></span></div></div>
+      <div><label for="dia">舒張壓（mmHg）</label><div class="number-stepper"><input id="dia" type="number" min="1" max="999" inputmode="numeric"><span class="stepper-arrows"><button type="button" data-step="dia:1" aria-label="舒張壓加 1">▲</button><button type="button" data-step="dia:-1" aria-label="舒張壓減 1">▼</button></span></div></div>
+      <label>量測時間<input id="bp-time" type="time"></label>
+     </div>
+     <label id="bp-reference" class="check" hidden><input id="bp-verified" type="checkbox">已核對此數值是本次實際量測結果</label>
+     <div class="row"><label class="check"><input id="followup" type="checkbox">需複測</label><label class="check"><input id="retest" type="checkbox">本筆為複測</label><button id="add-bp" type="button">新增量測</button></div>
+    </div>
+    <div id="bp-records"></div>
+   </div>
+   <div class="group note">
+    <div class="between"><h3>體溫量測</h3><span id="temp-status" class="tag" aria-live="polite">待量測</span></div>
+    <button id="quick-temp" type="button" aria-label="體溫：已量測・無需追蹤">已量測・無需追蹤</button>
+    <div id="temp-controls">
+     <div id="temp-follow" class="note" hidden><p id="temp-original"></p><label>體溫複測後續處理<textarea id="temp-action" maxlength="280" placeholder="記下中心已採取或安排的處理"></textarea></label><label>需要家屬做什麼？（選填）<input id="temp-family-action" maxlength="180" placeholder="留空會顯示「目前無需家屬處理」"></label><button id="cancel-temp-retest" type="button">取消體溫複測</button></div>
+     <div class="cols">
+      <div><label for="temp">體溫（°C）</label><div class="number-stepper"><input id="temp" type="number" step="0.1" inputmode="decimal"><span class="stepper-arrows"><button type="button" data-step="temp:0.1" aria-label="體溫加 0.1">▲</button><button type="button" data-step="temp:-0.1" aria-label="體溫減 0.1">▼</button></span></div></div>
+      <label>體溫量測時間<input id="temp-time" type="time"></label>
+     </div>
+     <label id="temp-reference" class="check" hidden><input id="temp-verified" type="checkbox">已核對此數值是本次實際量測結果</label>
+     <div class="row"><label class="check"><input id="temp-flag" type="checkbox">體溫需複測</label><label class="check"><input id="temp-retest" type="checkbox">本筆為體溫複測</label><button id="add-temp" type="button">新增體溫</button></div>
+    </div>
+    <div id="temp-records"></div>
+   </div>
+   <p class="muted">只在實際量測後使用快記。快記會儲存時間與結果，數值保持空白。</p>
+   <details><summary>設定此長輩的量測提醒範圍</summary><p class="muted">僅依輸入範圍提示需追蹤。請依機構照顧計畫填入；留空的上下限不啟用。範圍適用於新增量測。</p><div class="cols">
+    <label>收縮壓下限（mmHg）<input id="sys-low" type="number" min="1" step="1"></label><label>收縮壓上限（mmHg）<input id="sys-high" type="number" min="1" step="1"></label>
+    <label>舒張壓下限（mmHg）<input id="dia-low" type="number" min="1" step="1"></label><label>舒張壓上限（mmHg）<input id="dia-high" type="number" min="1" step="1"></label>
+    <label>體溫下限（°C）<input id="temp-low" type="number" step="0.1"></label><label>體溫上限（°C）<input id="temp-high" type="number" step="0.1"></label>
+   </div><button id="save-ranges" type="button">儲存提醒範圍</button></details>
+   <div class="cols"><label>午餐<select id="meal"><option value="">尚未紀錄</option><option>全部吃完</option><option>吃了四分之三</option><option>吃了一半</option><option>吃了四分之一</option><option>食慾不佳</option></select></label><label>心情<select id="mood"><option value="">尚未紀錄</option><option>愉快</option><option>平穩</option><option>低落</option><option>焦躁</option></select></label></div>
+   <div class="cols"><label>午休與睡眠<input id="nap" maxlength="80" placeholder="尚未紀錄，例如：睡了約半小時"></label><label>排便情況<input id="stool" maxlength="80" placeholder="尚未紀錄，例如：排便一次"></label></div>
+   <label>活動內容<input id="activity" maxlength="120" placeholder="尚未紀錄"></label>
+   <button type="button" id="example">載入示範紀錄</button>
+  </form>
+  <section class="card"><h2>需要家屬協助的事</h2><p class="muted">選填。寫清楚要做的事與期限，家屬可一鍵回覆。</p><label>事項<textarea id="request" maxlength="280" placeholder="例如：明天到中心時，請幫爸爸帶一件薄外套。"></textarea></label><label>期限（選填）<input id="due" type="date"></label></section>
+  <section class="card"><h2>今天，想和您分享</h2><p class="muted">選填。記下今天實際看見或聽見的一個片刻。</p><label>生活片刻<textarea id="story" maxlength="600" placeholder="例如：爸爸今天自己彈完一小段鋼琴，還笑著問：「你有聽到嗎？」"></textarea></label>
+   <details><summary>附上照片或錄音（選填）</summary><label>照片（JPG、PNG、WebP，500 KB 內）<input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><label>錄音（MP3、WAV、OGG、M4A，500 KB 內）<input id="audio" type="file" accept="audio/mpeg,audio/wav,audio/ogg,audio/mp4,.m4a"></label><div id="attachment-list"></div><label class="check"><input id="consent" type="checkbox">已確認附件中每位可辨識人員的同意與分享範圍</label></details>
+  </section>
+  <section class="card"><h2>每日摘要</h2><p class="muted">由已填寫欄位整理。發布前可修改，請核對內容。</p><label>摘要文字<textarea id="summary" rows="5" maxlength="2000" placeholder="填寫照顧紀錄後產生摘要"></textarea></label><p id="summary-state" class="muted"></p><div class="row spaced"><button id="generate" type="button">產生每日摘要</button><button id="save" type="button">儲存草稿</button><button id="preview" class="primary" type="button">預覽並發布</button></div></section>
+ </div>
+ <aside>
+  <section class="card"><h2>發布前核對</h2><div id="staff-review"></div><details><summary>查看資料處理範圍</summary><p>家屬預覽採固定欄位，只帶入本次要分享的照顧紀錄。個案內部備註、證號和完整病歷號皆未納入新版示範資料。</p><p>正式系統需由後端驗證身分及個案授權。此頁示範角色切換，資料儲存在目前瀏覽器。</p></details></section>
+  <section class="card"><h2>家屬回饋</h2><div id="feedback" aria-live="polite"></div></section>
+  <section class="card"><h2>家屬交代事項</h2><div id="staff-messages"></div></section>
+ </aside>
+ </div>
+</section>
+<section id="family" class="family" hidden>
+ <div class="hero"><div class="between"><div><h1>今日聯絡簿</h1><p id="family-name"></p></div><div class="row"><button id="go-message" type="button">想交代中心的事</button><button id="read-summary" type="button">語音朗讀</button><button id="family-demo" type="button" aria-pressed="false">開啟展示資料</button><button id="guide-family" type="button">操作教學</button></div></div></div>
+ <div id="family-content"></div>
+</section>
+<section id="audit" hidden>
+ <div class="hero"><h1>示範發布紀錄</h1><p>查看本機版本與家屬回覆。</p></div>
+ <section class="card"><h2>版本與回覆</h2><div id="audit-list"></div></section>
+</section>
+<p class="footer">請只使用虛構資料。照顧草稿存在本機瀏覽器，配對留言與中心回覆可跨裝置同步。</p>
+</main>
+<dialog id="guide" aria-labelledby="guide-title">
+ <div class="between"><h2 id="guide-title">操作教學</h2><form method="dialog"><button type="submit">關閉教學</button></form></div>
+ <section id="guide-family-intro" class="guide-step" aria-labelledby="guide-family-intro-title" hidden>
+  <h3 id="guide-family-intro-title">家屬端操作短片</h3>
+  <video id="guide-family-video" class="guide-video" controls playsinline preload="none" aria-label="家屬端操作短片" src="./family-guide.mp4"></video>
+ </section>
+ <section class="guide-step" aria-label="影片步驟">
+  <div aria-live="polite"><p id="guide-step-count" class="muted"></p><h3 id="guide-step-title"></h3></div>
+  <video id="guide-video" class="guide-video" controls playsinline preload="metadata" aria-label="簿用寫了操作教學影片" src="./operation-guide.mp4"></video>
+  <div class="row">
+   <button id="guide-step-play" class="primary" type="button">播放這一步</button>
+   <button id="guide-step-prev" type="button">上一步</button>
+   <button id="guide-step-next" type="button">下一步</button>
+  </div>
+  <p id="guide-step-status" class="muted spaced" role="status">每一步播完會暫停，可以先跟著操作。</p>
+ </section>
+ <section id="guide-panel-staff">
+  <h3>照服員建檔與發布</h3>
+  <ol class="guide-steps"><li>在「場域人員端」選擇長輩，填寫飲水、量測、用餐、活動與心情。量測欄請核對本次實測數值再儲存。</li><li>有事需要家屬協助時，填寫事項與期限。想分享生活片刻時，寫在「今天，想和您分享」。</li><li>按「產生每日摘要」，核對內容後按「預覽並發布」，確認長輩、收件家屬與附件授權。</li><li>要測試跨裝置留言，請登入後建立該長輩的家屬配對連結，在「跨裝置家屬留言」查看並回覆。</li></ol>
+ </section>
+ <section id="guide-panel-family" hidden>
+  <h3>家屬查看、朗讀與回覆</h3>
+  <ol class="guide-steps"><li>到「家屬端」查看今日待辦、生活分享和照顧摘要。需要回覆時，可按「收到」等快捷選項。</li><li>在右上角按「A＋」或「A−」調整字級。按「語音朗讀」聆聽今日重點，語音播放器可以暫停或繼續。</li><li>要主動交代事情，按「想交代中心的事」。若要讓另一台裝置上的中心人員收到留言，請用中心提供的專屬配對連結。</li></ol>
+ </section>
+</dialog>
+<dialog id="dialog" aria-labelledby="dialog-title">
+ <div class="between"><h2 id="dialog-title">發布前隱私核對</h2><button id="close" type="button">關閉</button></div>
+ <div id="dialog-content"></div>
+ <label class="check"><input id="confirmed" type="checkbox">我已核對長輩、收件人、文字與附件</label>
+ <button id="publish" class="primary" type="button" disabled>確認發布</button>
+</dialog>
+<div id="status" class="toast" role="status" hidden></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const people = {
+  lin:{name:'林秀美 奶奶',code:'SC-201',recipient:'林家家屬'},
+  chen:{name:'陳國華 爺爺',code:'SC-205',recipient:'陳家家屬'}
+};
+const day = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const clock = () => new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit'}).format(new Date());
+const storageKey = 'safesync-care-v2';
+const draft = () => ({water:[],bp:[],temp:[],meal:'',mood:'',nap:'',stool:'',activity:'',request:'',due:'',story:'',summary:'',source:'',photo:null,audio:null,consent:false});
+let state = {days:{},large:false};
+let storageAvailable = true;
+try {
+  const saved = localStorage.getItem(storageKey);
+  if (saved) state = JSON.parse(saved);
+  if (!state || !state.days || typeof state.days !== 'object') state = {days:{},large:false};
+} catch {storageAvailable=false;}
+let id = 'lin';
+let view = 'staff';
+let preview = null;
+let timer;
+let mediaPending = 0;
+let generation = 0;
+const retestTargets = {bp:null,temp:null};
+const measurementStarters={bp:{sys:'120',dia:'80'},temp:{temp:'36.5'}};
+const measureFields = {
+  bp:{label:bpLabelText,values:['sys','dia'],time:'bp-time',flag:'followup',retest:'retest',name:'血壓'},
+  temp:{label:tempLabelText,values:['temp'],time:'temp-time',flag:'temp-flag',retest:'temp-retest',name:'體溫'}
+};
+const entry = (who=id) => state.days[day+'/'+who] ||= {draft:draft(),versions:[]};
+const current = () => {
+  const d=entry().draft;
+  d.temp ||= [];
+  return d;
+};
+
+function notify(message,error=false) {
+  const status=$('status');
+  status.textContent=message;
+  status.classList.toggle('alert',error);
+  status.setAttribute('role',error?'alert':'status');
+  status.hidden=false;
+  clearTimeout(timer);
+  timer=setTimeout(()=>{status.hidden=true;},4500);
+}
+function persist(){
+  try {localStorage.setItem(storageKey,JSON.stringify(state));storageAvailable=true;return true;}
+  catch {storageAvailable=false;notify('目前無法寫入瀏覽器儲存。變更只會保留到關閉此頁，請檢查設定或移除較大的附件。',true);return false;}
+}
+function node(tag,text='',className=''){
+  const element=document.createElement(tag);
+  element.textContent=text;
+  if(className)element.className=className;
+  return element;
+}
+function button(label,action){
+  const control=node('button',label);
+  control.type='button';
+  control.onclick=action;
+  return control;
+}
+function attach(parent, kind, attachment){
+  if(!attachment)return;
+  const media=document.createElement(kind==='photo'?'img':'audio');
+  media.src=attachment.url;
+  if(kind==='photo')media.alt='照服員分享的活動照片';
+  else {media.controls=true;media.preload='metadata';media.setAttribute('aria-label','生活語音');}
+  parent.append(media);
+}
+const waterTotal = d => d.water.reduce((total,row)=>total+row.amount,0);
+function source(d){
+  const values=[d.water,d.bp,d.meal,d.mood,d.activity];
+  if(d.temp.length)values.push(d.temp);
+  const nap=d.nap?.trim()||'',stool=d.stool?.trim()||'';
+  if(nap||stool)values.push({nap,stool});
+  return JSON.stringify(values);
+}
+const measurementLabel = (row,label,value) => row.time+' · '+label+' '+(row.quick?'已量測・無需追蹤':value)+(row.retest?' · 複測':'')+(row.followup?' · 需追蹤':'');
+function bpLabelText(row){return measurementLabel(row,'血壓',row.quick?'':row.sys+'/'+row.dia+' mmHg');}
+function tempLabelText(row){return measurementLabel(row,'體溫',row.quick?'':row.value.toFixed(1)+' °C');}
+const bpLabel=bpLabelText, tempLabel=tempLabelText;
+function linkedRetest(rows,row){
+  return row.recordId?rows.findLast(item=>item.retestOf===row.recordId):undefined;
+}
+function latestStatus(row){
+  if(!row)return {text:'待量測',tone:''};
+  if(row.followup)return {text:row.retest?'已複測・仍需追蹤':'需追蹤',tone:'flagged'};
+  if(row.retest)return {text:'已複測・無需追蹤',tone:'cleared'};
+  return {text:row.quick?'已量測・無需追蹤':'已量測',tone:''};
+}
+function summaryFor(d){
+  const lines=[];
+  if(d.bp.length)lines.push(bpLabel(d.bp.at(-1)));
+  if(d.temp.length)lines.push(tempLabel(d.temp.at(-1)));
+  if(d.meal)lines.push('午餐：'+d.meal);
+  if(d.water.length)lines.push('飲水：今日累計 '+waterTotal(d)+' mL');
+  if(d.nap?.trim())lines.push('午休與睡眠：'+d.nap.trim());
+  if(d.stool?.trim())lines.push('排便：'+d.stool.trim());
+  if(d.activity.trim())lines.push('活動：'+d.activity.trim());
+  if(d.mood)lines.push('心情：'+d.mood);
+  return lines.join('\n');
+}
+function updateSummaryState(){
+  const d=current();
+  $('summary-state').textContent=d.summary.trim()&&d.source!==source(d)
+    ? '照顧紀錄已變更。請重新產生摘要，或編輯摘要後再預覽。'
+    : '摘要只使用已填寫的照顧紀錄。';
+}
+const fieldMap={meal:'meal',mood:'mood',nap:'nap',stool:'stool',activity:'activity',request:'request',due:'due',story:'story',summary:'summary'};
+for(const [control,field] of Object.entries(fieldMap)){
+  $(control).addEventListener('input',()=>{
+    const d=current();
+    d[field]=$(control).value;
+    if(field==='summary')d.source=source(d);
+    persist();updateSummaryState();renderReview();
+  });
+}
+function loadStaff(){
+  generation++;
+  resetRetest('bp');
+  resetRetest('temp');
+  const d=current();
+  for(const [control,field] of Object.entries(fieldMap))$(control).value=d[field]??'';
+  $('consent').checked=d.consent;
+  for(const name of ['water-custom','sys','dia','temp','photo','audio'])$(name).value='';
+  $('bp-time').value=clock();
+  $('followup').checked=false;
+  $('retest').checked=false;
+  $('temp-time').value=clock();
+  $('temp-flag').checked=false;
+  $('temp-retest').checked=false;
+  showMeasurementStarter('bp');
+  showMeasurementStarter('temp');
+  $('people').value=id;
+  for(const key of rangeKeys)$(key).value=ranges()[key]??'';
+  indicateRange();
+  $('active').textContent='正在記錄：'+people[id].name+' · '+people[id].code;
+  renderInputs();renderReview();updateSummaryState();
+}
+function renderInputs(){
+  const d=current();
+  $('water-total').textContent=d.water.length?'今日累計 '+waterTotal(d)+' mL':'尚未紀錄飲水';
+  renderRows($('water-records'),d.water,item=>item.time+' · '+item.amount+' mL','water');
+  renderRows($('bp-records'),d.bp,bpLabel,'bp');
+  renderRows($('temp-records'),d.temp,tempLabel,'temp');
+  for(const key of ['bp','temp']){
+    const latest=latestStatus(d[key].at(-1));
+    const status=$(key+'-status');
+    status.textContent=latest.text;
+    status.className='tag'+(latest.tone?' '+latest.tone:'');
+  }
+  const list=$('attachment-list');list.replaceChildren();
+  for(const kind of ['photo','audio']){
+    if(!d[kind])continue;
+    const type=kind==='photo'?'照片':'錄音';
+    const item=node('div','','note');
+    item.append(node('p',type+' · '+d[kind].name));
+    attach(item,kind,d[kind]);
+    item.append(button('移除'+type,()=>{d[kind]=null;d.consent=false;$('consent').checked=false;persist();renderInputs();renderReview();}));
+    list.append(item);
+  }
+}
+function renderRows(parent, rows, label, key){
+  parent.replaceChildren();
+  rows.forEach((row,index)=>{
+    const item=node('div','','record between'+(row.followup?' flagged':''));
+    const follow=linkedRetest(rows,row);
+    const remove=button('移除',()=>{
+      if(retestTargets[key]===row)resetRetest(key);
+      current()[key].splice(index,1);persist();renderInputs();updateSummaryState();renderReview();
+    });
+    remove.setAttribute('aria-label','移除 '+label(row));
+    item.append(node('span',label(row)+(follow?' · 已複測 '+follow.time:'')));
+    const actions=node('div','','row');
+    if(row.followup&&(key==='bp'||key==='temp')){
+      const retest=button('複測',()=>beginRetest(key,row));
+      retest.setAttribute('aria-label','複測 '+label(row));
+      actions.append(retest);
+    }
+    if(!follow&&!row.retestOf&&retestTargets[key]!==row)actions.append(remove);
+    if(actions.childElementCount)item.append(actions);
+    if(row.action)item.append(node('p','後續處理：'+row.action));
+    parent.append(item);
+  });
+}
+function resetRetest(key){
+  const fields=measureFields[key];
+  retestTargets[key]=null;
+  $(key+'-follow').hidden=true;
+  $(key+'-action').value='';
+  $(key+'-family-action').value='';
+  referenceMode(key,false);
+  $(fields.retest).checked=false;
+  $(fields.retest).disabled=false;
+  $('add-'+key).textContent=key==='bp'?'新增量測':'新增體溫';
+}
+function beginRetest(key,row){
+  const fields=measureFields[key];
+  if(retestTargets[key]===row){$(fields.values[0]).focus();return;}
+  if(retestTargets[key]||hasEditedMeasurement(key)||$(fields.flag).checked||$(fields.retest).checked){
+    notify('請先儲存或清除正在輸入的'+fields.name+'資料，再開始另一筆複測。',true);return;
+  }
+  retestTargets[key]=row;
+  $(key+'-original').textContent='原始紀錄：'+fields.label(row);
+  $(key+'-follow').hidden=false;
+  showMeasurementStarter(key);
+  $(fields.time).value=clock();
+  $(fields.retest).checked=true;
+  $(fields.retest).disabled=true;
+  $('add-'+key).textContent='儲存'+fields.name+'複測';
+  renderInputs();
+  $(fields.values[0]).focus();
+}
+function saveMeasurement(key,result){
+  if(!$(key+'-reference').hidden&&!$(key+'-verified').checked){
+    notify('請依本次實測調整數值並勾選已核對，再儲存。',true);
+    $(key+'-verified').focus();
+    return false;
+  }
+  const original=retestTargets[key];
+  if(original){
+    const action=$(key+'-action').value.trim();
+    if(!action){notify('請先填寫複測後續處理。',true);$(key+'-action').focus();return false;}
+    original.recordId||=globalThis.crypto.randomUUID();
+    result.retestOf=original.recordId;
+    result.action=action;
+    result.familyAction=$(key+'-family-action').value.trim();
+  }
+  current()[key].push(result);
+  resetRetest(key);
+  return true;
+}
+function referenceMode(key,enabled){
+  $(key+'-reference').hidden=!enabled;
+  $(key+'-verified').checked=false;
+}
+function onMeasureValue(key){
+  $(key+'-verified').checked=false;
+  indicateRange();
+}
+function hasEditedMeasurement(key){
+  return Object.entries(measurementStarters[key]).some(([field,starter])=>$(field).value!==''&&($(key+'-reference').hidden||$(field).value!==starter))||$(key+'-verified').checked;
+}
+function showMeasurementStarter(key){
+  const fields=Object.entries(measurementStarters[key]);
+  if(fields.some(([field])=>$(field).value!==''))return;
+  for(const [field,value] of fields)$(field).value=value;
+  referenceMode(key,true);
+  indicateRange();
+}
+for(const control of document.querySelectorAll('[data-step]')){
+  control.onclick=()=>{
+    const [field,step]=control.dataset.step.split(':');
+    const input=$(field);
+    if(input.value===''){input.focus();return;}
+    const next=Number(input.value)+Number(step);
+    input.value=next.toFixed(field==='temp'?1:0);
+    onMeasureValue(field==='temp'?'temp':'bp');
+  };
+}
+for(const key of ['bp','temp'])$('cancel-'+key+'-retest').onclick=()=>{
+  const fields=measureFields[key];
+  for(const field of fields.values)$(field).value='';
+  $(fields.flag).checked=false;
+  resetRetest(key);showMeasurementStarter(key);renderInputs();indicateRange();
+};
+function saveWater(amount){
+  if(!Number.isInteger(amount)||amount<1||amount>9999){notify('請輸入有效的飲水量。',true);return;}
+  current().water.push({amount,time:clock()});
+  $('water-custom').value='';
+  persist();renderInputs();updateSummaryState();renderReview();
+}
+for(const control of document.querySelectorAll('[data-water]'))control.onclick=()=>saveWater(Number(control.dataset.water));
+$('add-water').onclick=()=>saveWater(Number($('water-custom').value));
+const rangeKeys=['sys-low','sys-high','dia-low','dia-high','temp-low','temp-high'];
+const ranges=()=>state.ranges?.[id]||{};
+function outOfRange(key,value){
+  if(value==='')return false;
+  const bounds=ranges(), number=Number(value);
+  return (bounds[key+'-low']!=null&&number<bounds[key+'-low'])||(bounds[key+'-high']!=null&&number>bounds[key+'-high']);
+}
+function indicateRange(){
+  const measures=[];
+  if(hasEditedMeasurement('bp')&&(outOfRange('sys',$('sys').value)||outOfRange('dia',$('dia').value)))measures.push('血壓');
+  if(hasEditedMeasurement('temp')&&outOfRange('temp',$('temp').value))measures.push('體溫');
+  const alert=$('range-alert');
+  alert.hidden=!measures.length;
+  alert.textContent=measures.length?measures.join('、')+'超出此長輩設定的提醒範圍，新增後將標記需追蹤。':'';
+}
+for(const key of ['sys','dia','temp'])$(key).addEventListener('input',()=>onMeasureValue(key==='temp'?'temp':'bp'));
+for(const key of ['bp','temp'])$(key+'-verified').addEventListener('change',indicateRange);
+$('save-ranges').onclick=()=>{
+  if(rangeKeys.some(key=>!$(key).checkValidity())){notify('請填寫有效的提醒上下限。',true);return;}
+  const bounds=Object.fromEntries(rangeKeys.filter(key=>$(key).value!=='').map(key=>[key,Number($(key).value)]));
+  if(['sys','dia','temp'].some(key=>bounds[key+'-low']>bounds[key+'-high'])){notify('提醒下限應小於或等於上限。',true);return;}
+  (state.ranges ||= {})[id]=bounds;
+  if(persist())notify('已儲存此長輩的提醒範圍。');
+  indicateRange();
+};
+for(const [key,label,controls] of [['bp','血壓',['sys','dia','followup','retest']],['temp','體溫',['temp','temp-flag','temp-retest']]]){
+  $('quick-'+key).onclick=()=>{
+    if(hasEditedMeasurement(key)||controls.some(name=>$(name).type==='checkbox'&&$(name).checked)){
+      $(measureFields[key].values[0]).focus();
+      notify('已有輸入中的'+label+'資料，請先完成數值紀錄。',true);
+      return;
+    }
+    const rows=current()[key];
+    const time=clock();
+    if(rows.at(-1)?.quick&&rows.at(-1).time===time){notify('這分鐘的'+label+'快記已儲存。');return;}
+    rows.push({time,quick:true,followup:false,retest:false});
+    if(persist())notify('已記錄'+label+'量測時間與結果。');
+    renderInputs();updateSummaryState();renderReview();
+  };
+}
+$('add-bp').onclick=()=>{
+  const sys=Number($('sys').value),dia=Number($('dia').value),time=$('bp-time').value;
+  if(!time||sys<1||dia<1||dia>=sys||!$('sys').checkValidity()||!$('dia').checkValidity()){
+    notify('請填寫時間及有效的血壓數值，收縮壓須大於舒張壓。',true);return;
+  }
+  if(!saveMeasurement('bp',{sys,dia,time,followup:$('followup').checked||outOfRange('sys',sys)||outOfRange('dia',dia),retest:$('retest').checked}))return;
+  for(const name of ['sys','dia'])$(name).value='';
+  $('followup').checked=false;$('retest').checked=false;
+  showMeasurementStarter('bp');
+  persist();renderInputs();updateSummaryState();renderReview();indicateRange();
+};
+$('add-temp').onclick=()=>{
+  const input=$('temp'),value=Number(input.value),time=$('temp-time').value;
+  if(!input.value||!input.checkValidity()||!time){notify('請填寫有效的體溫數值與量測時間。',true);return;}
+  if(!saveMeasurement('temp',{value,time,followup:$('temp-flag').checked||outOfRange('temp',value),retest:$('temp-retest').checked}))return;
+  input.value='';$('temp-flag').checked=false;$('temp-retest').checked=false;
+  showMeasurementStarter('temp');
+  persist();renderInputs();updateSummaryState();renderReview();indicateRange();
+};
+$('care').onsubmit=e=>e.preventDefault();
+$('consent').onchange=()=>{current().consent=$('consent').checked;persist();renderReview();};
+for(const kind of ['photo','audio']){
+  $(kind).onchange=()=>{
+    const file=$(kind).files[0];
+    $(kind).value='';
+    if(!file)return;
+    const allowed=kind==='photo'?['image/jpeg','image/png','image/webp']:['audio/mpeg','audio/wav','audio/x-wav','audio/ogg','audio/mp4','audio/x-m4a'];
+    if(!allowed.includes(file.type)||file.size>500000){notify('請選擇指定格式且不超過 500 KB 的檔案。',true);return;}
+    const pending=generation, owner=id;
+    const reader=new FileReader();
+    mediaPending++;
+    reader.onload=()=>{
+      if(pending!==generation||owner!==id){notify('個案已切換，這次附件未加入。');return;}
+      current()[kind]={name:file.name,url:String(reader.result)};
+      current().consent=false;$('consent').checked=false;
+      persist();renderInputs();renderReview();
+    };
+    reader.onerror=()=>notify('無法讀取附件，請重新選擇。',true);
+    reader.onloadend=()=>{mediaPending--;};
+    reader.readAsDataURL(file);
+  };
+}
+function generateSummary(){
+  const d=current();
+  const text=summaryFor(d);
+  if(!text){notify('先填寫至少一項照顧紀錄，再產生每日摘要。',true);return;}
+  d.summary=text;d.source=source(d);
+  $('summary').value=text;
+  if(persist())notify('每日摘要已產生，請核對內容。');
+  updateSummaryState();renderReview();
+}
+$('generate').onclick=generateSummary;
+$('save').onclick=()=>{if(persist())notify('草稿已儲存。');renderReview();};
+$('example').onclick=()=>{
+  const d=current();
+  const example=id==='chen'?{meal:'吃了一半',activity:'鋼琴體驗',mood:'愉快',story:'爸爸今天在中心學彈鋼琴，自己彈完一小段，轉頭笑著問：「你有聽到嗎？」',request:'明天到中心時，請幫爸爸帶一件薄外套。'}:{meal:'全部吃完',activity:'音樂律動',mood:'愉快',story:'音樂活動播到媽媽熟悉的歌時，她跟著拍手，唱完笑著說：「這首我以前就會！」',request:''};
+  for(const [field,value] of Object.entries(example)){
+    if(!d[field])d[field]=value;
+  }
+  if(!d.water.length)d.water.push({amount:150,time:'10:00'});
+  if(!d.bp.length)d.bp.push({sys:118,dia:76,time:'09:20',followup:false,retest:false});
+  if(!d.temp.length)d.temp.push({value:36.5,time:'09:20',followup:false,retest:false});
+  if(!d.nap?.trim())d.nap='睡了約半小時';
+  if(!d.stool?.trim())d.stool='排便一次';
+  if(persist())notify('已將虛構資料填入空白欄位。');
+  loadStaff();
+};
+function snapshot(d){
+  return {
+    water:d.water.map(({amount,time})=>({amount,time})),
+    bp:d.bp.map(({sys,dia,time,followup,retest,quick,recordId,retestOf,action,familyAction})=>({sys,dia,time,followup,retest,quick,recordId,retestOf,action,familyAction})),
+    temp:d.temp.map(({value,time,followup,retest,quick,recordId,retestOf,action,familyAction})=>({value,time,followup,retest,quick,recordId,retestOf,action,familyAction})),
+    meal:d.meal,mood:d.mood,nap:d.nap?.trim()||'',stool:d.stool?.trim()||'',activity:d.activity.trim(),request:d.request.trim(),due:d.request.trim()?d.due:'',
+    story:d.story.trim(),summary:d.summary.trim(),
+    photo:d.consent?d.photo:null,audio:d.consent?d.audio:null
+  };
+}
+function recipient(parent,who){
+  const data=people[who];
+  const list=node('dl');
+  for(const [label,value] of [['長輩',data.name+' · '+data.code],['收件對象',data.recipient+'（示範）']]){
+    list.append(node('dt',label),node('dd',value));
+  }
+  parent.append(list);
+}
+function renderReview(){
+  const d=current(), parent=$('staff-review');
+  parent.replaceChildren();
+  recipient(parent,id);
+  parent.append(node('p',d.request.trim()?'有事項需要家屬確認':'目前無家屬待辦','tag'),node('p',d.story.trim()?'已填寫今日生活片刻':'尚未加入生活片刻','note'));
+  if(d.photo||d.audio)parent.append(node('p',d.consent?'已確認附件同意，請於預覽再核對。':'附件尚未確認同意及分享範圍。','note notice'));
+  renderFeedback();
+  renderStaffMessages();
+}
+function renderFeedback(){
+  const parent=$('feedback'),v=entry().versions.at(-1);
+  parent.replaceChildren();
+  if(!v){parent.append(node('p','尚未發布今日聯絡簿。','muted'));return;}
+  parent.append(node('p','第 '+v.number+' 版 · '+v.published,'tag'));
+  if(v.request)parent.append(node('p',v.reply?'家屬已回覆：'+v.reply.label+'（'+v.reply.time+'）':'待家屬確認','note'));
+  parent.append(node('p',v.heart?'家屬已送愛心':'目前沒有愛心回應','muted'));
+}
+function addDetails(parent,v){
+  const details=node('details');
+  details.append(node('summary','查看照顧細節'));
+  const list=node('dl');
+  for(const [label,value] of [['午餐',v.meal],['午休與睡眠',v.nap],['排便情況',v.stool],['活動',v.activity],['心情',v.mood],['飲水',v.water.length?waterTotal(v)+' mL':'']]){
+    list.append(node('dt',label),node('dd',value||'尚未紀錄'));
+  }
+  details.append(list);
+  for(const row of v.water)details.append(node('p',row.time+' · 飲水 '+row.amount+' mL'));
+  if(!v.bp.length)details.append(node('p','血壓待量測。','muted'));
+  for(const row of v.bp)details.append(node('p',bpLabel(row)+(linkedRetest(v.bp,row)?' · 已複測':''),'note'+(row.followup?' flagged':'')));
+  if(!v.temp?.length)details.append(node('p','體溫待量測。','muted'));
+  for(const row of v.temp||[])details.append(node('p',tempLabel(row)+(linkedRetest(v.temp,row)?' · 已複測':''),'note'+(row.followup?' flagged':'')));
+  parent.append(details);
+}
+function card(title,kind=''){
+  const section=node('section','','card '+kind);
+  section.append(node('h2',title));
+  return section;
+}
+const messageDrafts={};
+const replyDrafts={};
+const messagesFor=who=>state.messages?.[who]||[];
+function messageTimestamp(){
+  return new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',dateStyle:'short',timeStyle:'short'}).format(new Date());
+}
+function messageCard(message){
+  const item=node('article','','note');
+  item.append(node('p',message.text,'actiontext'),node('p',message.time+' · '+(message.handled?'已處理':message.reply?'中心已回覆':'待中心處理'),'muted'));
+  if(message.reply)item.append(node('p','中心回覆：'+message.reply,'actiontext'),node('p',message.replyTime,'muted'));
+  return item;
+}
+function renderStaffMessages(){
+  const parent=$('staff-messages');
+  parent.replaceChildren();
+  for(const [who,person] of Object.entries(people)){
+    if(who===id)continue;
+    const pending=messagesFor(who).filter(message=>!message.handled).length;
+    if(pending)parent.append(button(person.name+' · '+pending+' 則待處理',()=>{$('people').value=who;$('people').dispatchEvent(new Event('change'));}));
+  }
+  const messages=messagesFor(id);
+  parent.append(node('p',people[id].name+' · '+messages.filter(message=>!message.handled).length+' 則待處理','tag'));
+  if(!messages.length)parent.append(node('p','這位長輩目前沒有家屬交代事項。','muted'));
+  for(const message of [...messages].reverse()){
+    const item=messageCard(message);
+    if(!message.reply&&!message.handled){
+      const form=node('form');
+      const label=node('label','回覆家屬');
+      const input=node('textarea');
+      input.maxLength=500;
+      input.required=true;
+      input.value=replyDrafts[message.id]||'';
+      input.oninput=()=>{replyDrafts[message.id]=input.value;};
+      label.append(input);
+      const send=node('button','送出回覆','primary');
+      form.append(label,send);
+      form.onsubmit=event=>{
+        event.preventDefault();
+        if(!input.value.trim()){notify('請先輸入回覆內容。',true);return;}
+        message.reply=input.value.trim();
+        message.replyTime=messageTimestamp();
+        delete replyDrafts[message.id];
+        if(persist())notify('中心回覆已送出。');
+        renderStaffMessages();
+      };
+      item.append(form);
+    }
+    if(!message.handled)item.append(button('標記已處理',()=>{
+      message.handled=true;
+      if(persist())notify('已標記為處理完成。');
+      renderStaffMessages();
+    }));
+    parent.append(item);
+  }
+}
+function renderFamilyMessages(parent){
+  const section=card('想交代中心的事');
+  const form=node('form');
+  const label=node('label','交代事項');
+  const input=node('textarea');
+  input.id='family-message';
+  input.maxLength=500;
+  input.required=true;
+  input.placeholder='例如：明天會晚一點到中心，請幫忙留意。';
+  input.value=messageDrafts[id]||'';
+  input.oninput=()=>{messageDrafts[id]=input.value;};
+  label.append(input);
+  form.append(label,node('button','送出交代事項','primary'));
+  form.onsubmit=event=>{
+    event.preventDefault();
+    const text=input.value.trim();
+    if(!text){notify('請先輸入想交代的內容。',true);return;}
+    ((state.messages||={})[id]||=[]).push({id:crypto.randomUUID(),text,time:messageTimestamp()});
+    delete messageDrafts[id];
+    if(persist())notify('交代事項已送出。');
+    renderFamily();
+    $('family-message-feedback').focus();
+  };
+  const history=node('div');
+  history.id='family-message-feedback';
+  history.tabIndex=-1;
+  const messages=messagesFor(id);
+  if(!messages.length)history.append(node('p','目前沒有交代事項。','muted'));
+  for(const message of [...messages].reverse())history.append(messageCard(message));
+  section.append(node('p','示範留言會出現在同一瀏覽器的場域人員端。緊急事項請直接聯繫中心。','muted'),form,history);
+  parent.append(section);
+}
+function renderJournal(parent,v,interactive,demo=false){
+  const important=card('重要通知','notice');
+  const noticeGroups=[];
+  const spokenNotices=[];
+  const request=card('今天需要您處理的事',v.request?'notice':'');
+  request.append(node('p',v.request||'今天沒有需要您處理的事項。','actiontext'));
+  if(v.request&&v.due)request.append(node('p','期限：'+v.due,'muted'));
+  if(v.request){
+    if(v.reply)request.append(node('p','已回覆：'+v.reply.label+' · '+v.reply.time,'tag spaced'));
+    else if(interactive){
+      const actions=node('div','','row spaced');
+      const choices=['收到',/帶|攜|補/.test(v.request)?'我會帶':'我會處理'];
+      for(const label of choices){
+        const reply=button(label,()=>{v.reply={label,time:clock()};if(persist())notify('回覆已送出。');renderFamily();});
+        if(label==='收到')reply.className='primary';
+        actions.append(reply);
+      }
+      request.append(actions);
+    }else request.append(node('p','家屬可在家屬端選擇快捷回覆。','muted'));
+  }
+  const care=card('今日照顧摘要');
+  if(v.story||v.photo||v.audio){
+    const moment=node('div','','family-moment');
+    moment.append(node('h3','今天的一件小事'));
+    if(v.story)moment.append(node('p',v.story,'storytext'));
+    if(v.story)moment.append(node('p','照服員紀錄','muted'));
+    if(demo){
+      const figure=node('figure');
+      const photo=node('img');
+      photo.src='./family-music-demo.jpg';
+      photo.alt='日照中心音樂活動中，長輩坐著拍手唱歌';
+      photo.loading='lazy';
+      figure.append(photo,node('figcaption','模擬活動照片｜午後音樂活動'));
+      moment.append(figure);
+    }
+    attach(moment,'photo',v.photo);attach(moment,'audio',v.audio);
+    if(interactive){
+      const heart=button(v.heart?'♥ 已送愛心':'♡ 送一顆愛心',()=>{v.heart=!v.heart;persist();renderFamily();});
+      heart.className='spaced';heart.setAttribute('aria-pressed',String(!!v.heart));moment.append(heart);
+    }
+    care.append(moment);
+  }
+  const statuses=node('div','','row measurement-statuses');
+  for(const [name,rows] of [['血壓',v.bp],['體溫',v.temp||[]]]){
+    const latest=latestStatus(rows.at(-1));
+    statuses.append(node('span',name+'：'+latest.text,'tag'+(latest.tone?' '+latest.tone:'')));
+  }
+  care.append(statuses);
+  for(const [rows,label] of [[v.bp,bpLabel],[v.temp||[],tempLabel]]){
+    function showFollowup(group,row){
+      const followups=row.recordId?rows.filter(item=>item.retestOf===row.recordId):[];
+      group.append(node('p',label(row)+(followups.length?' · 已複測':''),'note'+(row.followup?' flagged':'')));
+      if(row.action)group.append(node('p','後續處理：'+row.action));
+      for(const follow of followups)showFollowup(group,follow);
+    }
+    for(const row of rows.filter(item=>item.followup&&!item.retestOf)){
+      const group=node('div','','note');
+      showFollowup(group,row);
+      let latest=row;
+      while(linkedRetest(rows,latest))latest=linkedRetest(rows,latest);
+      if(latest!==row&&latest.followup){
+        group.prepend(node('h3','複測後仍需追蹤'));
+        group.append(node('p','家屬需做什麼：'+(latest.familyAction||'目前無需家屬處理。')));
+        noticeGroups.push(group);
+        spokenNotices.push(speakableMeasurement(label(latest)),latest.action,latest.familyAction||'目前無需家屬處理');
+      }else care.append(group);
+    }
+  }
+  care.append(node('p',v.summary,'summary'));
+  if(demo)addGeminiDemoAudio(care);
+  else if(interactive)addSpeech(care,spokenJournal(v,spokenNotices));
+  addDetails(care,v);
+  if(noticeGroups.length){important.append(...noticeGroups);parent.append(important);}
+  parent.append(request,care);
+}
+const demoJournal={
+  request:'明天來中心時，方便的話，請幫爸爸帶一件薄外套。',
+  water:[],
+  bp:[{time:'09:20',sys:118,dia:76}],
+  temp:[{time:'09:20',value:36.5}],
+  meal:'吃了一半',
+  nap:'睡了大約半小時',
+  stool:'正常',
+  activity:'音樂活動',
+  mood:'',
+  story:'下午的音樂活動播到爸爸熟悉的歌時，他一邊打拍子，一邊跟著唱。他唱完還笑著說，這首歌他以前就會唱。',
+  summary:'上午血壓 118/76 mmHg，體溫 36.5 °C。\n午餐吃了一半，午休睡了大約半小時，排便情況正常。'
+};
+let familyDemo=false;
+function addGeminiDemoAudio(parent){
+  const panel=node('div','','row spaced');
+  panel.id='summary-speech-controls';
+  const hint=node('p','','muted');
+  hint.setAttribute('role','status');
+  const player=node('audio');
+  player.hidden=true;
+  player.preload='none';
+  player.src='./gemini-care-demo.wav';
+  const play=button('語音朗讀',()=>{
+    hint.textContent='';
+    if(!player.paused){player.pause();return;}
+    player.play().catch(()=>{hint.textContent='目前無法播放，請再按一次語音朗讀。';});
+  },'primary');
+  play.id='play-family-summary';
+  player.addEventListener('playing',()=>{play.textContent='暫停朗讀';});
+  player.addEventListener('pause',()=>{play.textContent=player.ended?'語音朗讀':'繼續朗讀';});
+  player.addEventListener('ended',()=>{play.textContent='語音朗讀';});
+  stopSummarySpeech=()=>player.pause();
+  panel.append(play,hint,player);
+  parent.append(panel);
+}
+function speakableMeasurement(line){
+  return line
+    .replace(/^(\d{2}):(\d{2})\s*·\s*(血壓|體溫)\s*/u,(_,hour,minute,kind)=>{
+      const h=Number(hour),m=Number(minute);
+      const time=(h<12?'上午':'下午')+(h%12||12)+'點'+(m?m+'分':'整');
+      return time+'的'+kind+'，';
+    })
+    .replace(/(\d+)\s*\/\s*(\d+)\s*mmHg/giu,'收縮壓 $1，舒張壓 $2')
+    .replace(/\s*(?:°C|℃)/giu,' 度')
+    .replace(/\s*mL\b/giu,' 毫升')
+    .replace(/\s*[·・]\s*/gu,'，')
+    .replace(/，複測/gu,'，這是複測的結果')
+    .replace(/，需追蹤/gu,'，需要追蹤');
+}
+function spokenJournal(version, notices){
+  const summary=version.summary.split(/\r?\n/u).map(line=>speakableMeasurement(line.trim()))
+    .map(line=>line
+      .replace(/^午餐[：:]\s*/u,'午餐方面，今天')
+      .replace(/^飲水[：:]\s*今日累計\s*/u,'今天喝了 ')
+      .replace(/^午休與睡眠[：:]\s*/u,'午休方面，')
+      .replace(/^排便[：:]\s*/u,'排便的部分，今天')
+      .replace(/^活動[：:]\s*/u,'今天的活動是')
+      .replace(/^心情[：:]\s*/u,'今天的心情是'));
+  const points=['您好，這是今天的照顧重點'];
+  if(notices.length)points.push('先提醒您一件需要留意的事',...notices);
+  if(version.request)points.push('有件事想請您幫忙',version.request);
+  if(version.request&&version.due){
+    const [,month,date]=version.due.split('-');
+    points.push('請在 '+Number(month)+' 月 '+Number(date)+' 日前完成');
+  }
+  points.push(...summary);
+  if(version.story)points.push('最後，想和您分享今天的一個小片刻',version.story);
+  return points.map(value=>(value||'').trim()).filter(Boolean).map(line=>{
+    return /[。！？!?…][」』”"]?$/u.test(line)?line:line+'。';
+  }).join(' ');
+}
+const speechModel='onnx-community/Kokoro-82M-v1.1-zh-ONNX';
+let modelLoad;
+let stopSummarySpeech=()=>{};
+function loadSpeechModel(){
+  modelLoad??=import('https://esm.sh/@uzen/kokoro-js@1.2.4?bundle')
+    .then(({KokoroTTS})=>KokoroTTS.from_pretrained(speechModel,{
+      dtype:'q8',device:'wasm',voicePath:'https://huggingface.co/'+speechModel+'/resolve/main/voices',
+    }))
+    .catch(error=>{modelLoad=undefined;throw error;});
+  return modelLoad;
+}
+async function makeSummaryAudio(model,text,isCurrent){
+  const chars=Array.from(text.replace(/\s+/g,' '));
+  const parts=[];
+  let length=0;
+  for(let i=0;i<chars.length;){
+    if(!isCurrent())return null;
+    let end=Math.min(i+120,chars.length);
+    if(end<chars.length){
+      const window=chars.slice(i+45,end).join('');
+      const sentence=Math.max(window.lastIndexOf('。'),window.lastIndexOf('！'),window.lastIndexOf('？'));
+      if(sentence>=0)end=i+46+Array.from(window.slice(0,sentence)).length;
+    }
+    const part=await model.generate(chars.slice(i,end).join('').trim(),{voice:'zf_001',speed:0.98});
+    parts.push(part);
+    length+=part.audio.length;
+    i=end;
+  }
+  const samples=new Float32Array(length);
+  let offset=0;
+  for(const part of parts){samples.set(part.audio,offset);offset+=part.audio.length;}
+  return new parts[0].constructor(samples,parts[0].sampling_rate).toBlob();
+}
+function addSpeech(parent,text){
+  const panel=node('div','','speech-controls note');
+  panel.id='summary-speech-controls';
+  const controls=node('div','','row');
+  const status=node('p','首次使用需下載語音模型。文字會在這台裝置上轉成語音。','muted');
+  status.setAttribute('role','status');
+  const player=node('audio');
+  player.controls=true;player.hidden=true;player.setAttribute('aria-label','照顧摘要語音播放器');
+  let audioURL='',generation=0,busy=false;
+  const stop=button('停止朗讀',()=>{
+    generation++;busy=false;
+    player.pause();
+    if(audioURL)player.currentTime=0;
+    play.disabled=false;
+    status.textContent='已停止。';
+  });
+  const play=button('自然語音朗讀',async()=>{
+    if(busy)return;
+    const request=++generation;
+    busy=true;play.disabled=true;
+    try{
+      if(!audioURL){
+        status.textContent='正在準備語音模型，首次下載可能需要一些時間。';
+        const model=await loadSpeechModel();
+        if(request!==generation)return;
+        status.textContent='正在產生朗讀語音…';
+        const blob=await makeSummaryAudio(model,text,()=>request===generation);
+        if(!blob||request!==generation)return;
+        audioURL=URL.createObjectURL(blob);
+        player.src=audioURL;player.hidden=false;
+      }
+      play.textContent='播放語音';
+      try{
+        await player.play();
+        if(request===generation)status.textContent='正在朗讀，可在播放器暫停或重播。';
+      }catch{
+        if(request!==generation)return;
+        status.textContent='語音已準備好。請按「播放語音」，聲音會從目前設定的喇叭或耳機播出。';
+        play.disabled=false;
+        play.focus();
+      }
+    }catch{
+      if(request===generation)status.textContent='目前無法載入語音，可再試一次或閱讀上方摘要。';
+    }finally{
+      if(request===generation){busy=false;play.disabled=false;}
+    }
+  });
+  play.id='play-family-summary';
+  player.addEventListener('playing',()=>{status.textContent='正在朗讀，可在播放器暫停或重播。';});
+  player.addEventListener('ended',()=>{status.textContent='朗讀完成。按「播放語音」可以再聽一次。';});
+  controls.append(play,stop);
+  stopSummarySpeech=()=>{
+    generation++;player.pause();player.removeAttribute('src');
+    if(audioURL)URL.revokeObjectURL(audioURL);
+    audioURL='';
+  };
+  panel.append(controls,status,player);parent.append(panel);
+}
+function renderFamily(){
+  stopSummarySpeech();
+  $('family-name').textContent=familyDemo?'家屬端示範 · 虛構照顧資料':people[id].name+' · '+day;
+  $('family-demo').textContent=familyDemo?'返回今日聯絡簿':'開啟展示資料';
+  $('family-demo').setAttribute('aria-pressed',String(familyDemo));
+  $('go-message').hidden=familyDemo;
+  const parent=$('family-content'),v=entry().versions.at(-1);
+  parent.replaceChildren();
+  $('read-summary').disabled=!v&&!familyDemo;
+  if(familyDemo){
+    renderJournal(parent,demoJournal,false,true);
+    return;
+  }
+  if(v){
+    parent.append(node('p','第 '+v.number+' 版 · '+v.published,'tag'));
+    renderJournal(parent,v,true);
+  }else{
+    const empty=card('尚未發布');
+    empty.append(node('p','照服員發布後，這裡會顯示今日的照顧摘要與生活片刻。','muted'));
+    parent.append(empty);
+  }
+  renderFamilyMessages(parent);
+}
+$('family-demo').onclick=()=>{familyDemo=!familyDemo;renderFamily();};
+$('go-message').onclick=()=>$('family-message').focus();
+$('read-summary').onclick=()=>{
+  const controls=$('summary-speech-controls');
+  if(!controls)return;
+  controls.scrollIntoView({block:'center'});
+  const play=$('play-family-summary');
+  play.focus();
+  play.click();
+};
+const guideVideo=$('guide-video');
+const familyGuideVideo=$('guide-family-video');
+familyGuideVideo.addEventListener('play',()=>guideVideo.pause());
+const guideSteps={
+  family:[
+    {start:0,end:5,title:'看中心提醒，點「收到」'},
+    {start:5,end:39,title:'找到今日照顧摘要，點「語音朗讀」'},
+    {start:39,end:46,title:'留言給中心，再回來看回覆'}
+  ],
+  staff:[
+    {start:46,end:52,title:'選擇長輩，填寫照顧紀錄'},
+    {start:52,end:59,title:'產生摘要，核對後發布'},
+    {start:59,end:65,title:'查看並回覆家屬留言'}
+  ]
+};
+let guideRole='staff',guideStepIndex=0,guideStepDone=false;
+const guidePosition={staff:0,family:0};
+const activeGuideStep=()=>guideSteps[guideRole][guideStepIndex];
+function seekGuideStep(){
+  if(guideVideo.readyState>=1)guideVideo.currentTime=activeGuideStep().start;
+}
+function selectGuideStep(index){
+  guideVideo.pause();
+  guideStepIndex=index;
+  guidePosition[guideRole]=index;
+  guideStepDone=false;
+  const total=guideSteps[guideRole].length;
+  $('guide-step-count').textContent='第 '+(index+1)+' 步，共 '+total+' 步';
+  $('guide-step-title').textContent=activeGuideStep().title;
+  $('guide-step-play').textContent='播放這一步';
+  $('guide-step-prev').disabled=index===0;
+  $('guide-step-next').disabled=index===total-1;
+  $('guide-step-status').textContent='每一步播完會暫停，可以先跟著操作。';
+  seekGuideStep();
+}
+function completeGuideStep(){
+  if(guideStepDone)return;
+  guideStepDone=true;
+  guideVideo.pause();
+  $('guide-step-play').textContent='重播這一步';
+  $('guide-step-status').textContent=$('guide-step-next').disabled?'這段教學已看完。':'這一步已看完，準備好後可按「下一步」。';
+}
+guideVideo.addEventListener('loadedmetadata',seekGuideStep);
+guideVideo.addEventListener('play',()=>{
+  familyGuideVideo.pause();
+  const {start,end}=activeGuideStep();
+  if(guideStepDone||guideVideo.currentTime<start||guideVideo.currentTime>=end)seekGuideStep();
+  guideStepDone=false;
+  $('guide-step-play').textContent='暫停';
+  $('guide-step-status').textContent='';
+});
+guideVideo.addEventListener('pause',()=>{if(!guideStepDone)$('guide-step-play').textContent='播放這一步';});
+guideVideo.addEventListener('timeupdate',()=>{
+  const {start,end}=activeGuideStep();
+  if(guideVideo.paused||guideVideo.seeking)return;
+  if(guideVideo.currentTime<start){seekGuideStep();return;}
+  if(guideVideo.currentTime>=end){
+    completeGuideStep();
+    guideVideo.currentTime=end-.25;
+  }
+});
+guideVideo.addEventListener('ended',completeGuideStep);
+$('guide').addEventListener('close',()=>{
+  guideVideo.pause();
+  familyGuideVideo.pause();
+});
+$('guide-step-play').onclick=()=>{
+  if(!guideVideo.paused){guideVideo.pause();return;}
+  guideVideo.play().catch(()=>{$('guide-step-status').textContent='目前無法播放，請再試一次。';});
+};
+$('guide-step-prev').onclick=()=>selectGuideStep(guideStepIndex-1);
+$('guide-step-next').onclick=()=>selectGuideStep(guideStepIndex+1);
+function selectGuide(role){
+  familyGuideVideo.pause();
+  const family=role==='family';
+  $('guide-title').textContent=family?'家屬端操作教學':'場域人員操作教學';
+  $('guide-family-intro').hidden=!family;
+  $('guide-panel-staff').hidden=family;
+  $('guide-panel-family').hidden=!family;
+  guideRole=role;
+  selectGuideStep(guidePosition[role]);
+}
+for(const role of ['staff','family']){
+  $('guide-'+role).onclick=()=>{selectGuide(role);$('guide').showModal();};
+}
+function renderAudit(){
+  const parent=$('audit-list');parent.replaceChildren();
+  const versions=Object.entries(state.days).flatMap(([k,e])=>{
+    const [date,who]=k.split('/');
+    return e.versions.map(v=>({date,person:people[who]?.code||'示範個案',v}));
+  }).reverse();
+  if(!versions.length)parent.append(node('p','還沒有發布紀錄。','muted'));
+  for(const {date,person,v} of versions){
+    parent.append(node('p',date+' '+v.published+' · '+person+' · 第 '+v.number+' 版'+(v.reply?' · 家屬已確認':''),'note'));
+  }
+}
+const fontScales=[100,115,130,145,160];
+function setFontScale(scale){
+  document.documentElement.style.fontSize=scale+'%';
+  $('text-reset').textContent=scale+'%';
+  $('text-smaller').disabled=scale===fontScales[0];
+  $('text-larger').disabled=scale===fontScales.at(-1);
+}
+let fontScale=fontScales.includes(state.fontScale)?state.fontScale:state.large?115:100;
+setFontScale(fontScale);
+function saveFontScale(value){fontScale=value;state.fontScale=value;setFontScale(value);persist();}
+$('text-smaller').onclick=()=>saveFontScale(fontScales[fontScales.indexOf(fontScale)-1]);
+$('text-larger').onclick=()=>saveFontScale(fontScales[fontScales.indexOf(fontScale)+1]);
+$('text-reset').onclick=()=>saveFontScale(100);
+$('preview').onclick=()=>{
+  const d=current();
+  if(retestTargets.bp||retestTargets.temp){notify('請先儲存或取消目前的複測，再預覽發布。',true);return;}
+  if(mediaPending){notify('正在讀取附件，請稍後再預覽。',true);return;}
+  if(!d.summary.trim()&&summaryFor(d)){
+    d.summary=summaryFor(d);d.source=source(d);$('summary').value=d.summary;persist();
+  }
+  if(!d.summary.trim()){notify('請先完成每日摘要。',true);return;}
+  if(d.source!==source(d)){notify('照顧紀錄已變更，請更新並核對摘要。',true);return;}
+  if((d.photo||d.audio)&&!d.consent){notify('請先確認附件同意與分享範圍，或移除附件。',true);return;}
+  if(d.due&&!d.request.trim()){notify('若要設定期限，請填寫需要家屬協助的事項。',true);return;}
+  preview={who:id,record:snapshot(d)};
+  const parent=$('dialog-content');parent.replaceChildren();
+  recipient(parent,preview.who);
+  parent.append(node('p','請檢查自由文字是否含有其他長輩或內部資料。以下是家屬可見的內容。','note notice'));
+  renderJournal(parent,preview.record,false);
+  $('confirmed').checked=false;$('publish').disabled=true;$('dialog').showModal();
+};
+$('confirmed').onchange=()=>{$('publish').disabled=!$('confirmed').checked;};
+$('close').onclick=()=>$('dialog').close();
+$('publish').onclick=()=>{
+  if(!preview||!$('confirmed').checked)return;
+  const e=entry(preview.who);
+  const last=e.versions.at(-1);
+  const record={...preview.record,number:(last?.number||0)+1,published:clock()};
+  e.versions.push(record);
+  $('dialog').close();preview=null;renderReview();
+  if(persist())notify('聯絡簿已發布到示範家屬端。');
+};
+function switchView(next){
+  stopSummarySpeech();
+  view=next;
+  for(const key of ['staff','family','audit']){
+    $(key).hidden=key!==view;
+    if(key===view)$('tab-'+key).setAttribute('aria-current','page');
+    else $('tab-'+key).removeAttribute('aria-current');
+  }
+  if(view==='family')renderFamily();
+  if(view==='staff')renderReview();
+  if(view==='audit')renderAudit();
+  window.scrollTo(0,0);
+}
+for(const control of document.querySelectorAll('[data-view]'))control.onclick=()=>switchView(control.dataset.view);
+for(const [who,person] of Object.entries(people)){
+  const option=node('option',person.name+' · '+person.code);
+  option.value=who;
+  $('people').append(option);
+}
+$('people').onchange=()=>{
+  if(retestTargets.bp||retestTargets.temp){
+    $('people').value=id;
+    notify('請先儲存或取消目前的複測，再切換長輩。',true);
+    return;
+  }
+  id=$('people').value;
+  loadStaff();
+};
+$('staff-date').textContent=day;
+loadStaff();
+if(new URLSearchParams(location.search).get('demo')!=='staff'){
+  familyDemo=true;
+  switchView('family');
+}
+if(!storageAvailable)notify('此瀏覽器無法讀取本機儲存，請使用虛構資料操作。',true);
+</script>
+</body>
 </html>
+
