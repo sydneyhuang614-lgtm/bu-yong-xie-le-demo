@@ -724,6 +724,7 @@ function renderJournal(parent,v,interactive,demo=false){
       photo.loading='lazy';
       figure.append(photo,node('figcaption','模擬活動照片｜午後音樂活動'));
       moment.append(figure);
+      moment.append(voiceDemo([1],'聽聽家人的聲音','h3'));
 
     }
     attach(moment,'photo',v.photo);attach(moment,'audio',v.audio);
@@ -1100,10 +1101,10 @@ $('publish').onclick=()=>{
   $('dialog').close();preview=null;renderReview();
   if(persist())notify('聯絡簿已發布到示範家屬端。');
 };
-function voiceDemo(){
+function voiceDemo(numbers=[1,2],heading='溫暖語音示範',headingTag='h2'){
       const voices=node('section','','family-voices');
-      voices.append(node('h2','溫暖語音示範'));
-      for(const number of [1,2]){
+      voices.append(node(headingTag,heading));
+      for(const number of numbers){
         const title='示範語音 '+number;
         const label=node('div');
         const caption=node('p',title,'muted');
