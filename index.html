@@ -27,6 +27,8 @@ dialog{width:min(650px,100% - 1.5rem);max-height:90dvh;border:1px solid var(--li
 .family-moment .muted{margin-top:.55rem;color:#6b5141}
 .family-moment figure{margin:.75rem 0 0}
 .family-moment figcaption{margin-top:.35rem;color:#6b5141}
+.family-mood{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin:.6rem 0 .85rem}
+.family-mood .tag{background:#fff1e3;color:#6b3b24}
 .guide-video{display:block;width:100%;aspect-ratio:16/9;margin:1rem 0 .55rem;background:#153b38;border-radius:12px}
 .guide-step{margin-top:.85rem}
 .guide-step h3{margin:.15rem 0}
@@ -695,6 +697,17 @@ function renderJournal(parent,v,interactive,demo=false){
     }else request.append(node('p','家屬可在家屬端選擇快捷回覆。','muted'));
   }
   const care=card('今日照顧摘要');
+  if(v.mood){
+    const moodIcons={愉快:'😊',平穩:'😌',低落:'😔',焦躁:'😟'};
+    const moodLabels={愉快:'開心',平穩:'平靜',低落:'有點低落',焦躁:'有些不安'};
+    const mood=node('div','','family-mood');
+    const icon=node('span',moodIcons[v.mood]||'','family-mood-icon');
+    icon.setAttribute('aria-hidden','true');
+    const state=node('span','','tag');
+    state.append(icon,document.createTextNode(' '+(moodLabels[v.mood]||v.mood)));
+    mood.append(node('strong','今日心情'),state,node('span','照服員觀察','muted'));
+    care.append(mood);
+  }
   if(v.story||v.photo||v.audio){
     const moment=node('div','','family-moment');
     moment.append(node('h3','今天的一件小事'));
@@ -758,7 +771,7 @@ const demoJournal={
   nap:'睡了大約半小時',
   stool:'正常',
   activity:'音樂活動',
-  mood:'',
+  mood:'愉快',
   story:'下午的音樂活動播到爸爸熟悉的歌時，他一邊打拍子，一邊跟著唱。他唱完還笑著說，這首歌他以前就會唱。',
   summary:'上午血壓 118/76 mmHg，體溫 36.5 °C。\n午餐吃了一半，午休睡了大約半小時，排便情況正常。'
 };
@@ -1121,4 +1134,3 @@ if(!storageAvailable)notify('此瀏覽器無法讀取本機儲存，請使用虛
 </script>
 </body>
 </html>
-
