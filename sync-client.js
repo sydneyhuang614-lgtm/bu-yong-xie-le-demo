@@ -13,6 +13,7 @@ status.setAttribute('role','status');
 const familyStatus=el('p','','muted');
 familyStatus.setAttribute('role','status');
 const staffMessages=el('div');
+const staffVoices=el('section','','family-voices');
 const familyMessages=el('div');
 const staffControls=el('div','','row spaced');
 const linkBox=el('div');
@@ -20,6 +21,7 @@ const replyDrafts=new Map();
 const sentDraft={text:'',id:''};
 let invite='', pairedElder='', sigStaff='', sigFamily='', staffBusy=false, familyBusy=false;
 let requestGeneration=0;
+let voiceSignature='',staffAudioURL='';
 let staffKey='';
 try { staffKey=sessionStorage.getItem('care-sync-staff')||''; } catch {}
 try {invite=sessionStorage.getItem('care-sync-invite')||'';}catch{}
@@ -89,6 +91,39 @@ function showInvite(key){
   });
   linkBox.replaceChildren(label,copy);
 }
+function drawVoices(list,elder){
+  const signature=JSON.stringify([elder,list]);
+  if(signature===voiceSignature)return;
+  voiceSignature=signature;
+  if(staffAudioURL){URL.revokeObjectURL(staffAudioURL);staffAudioURL='';}
+  staffVoices.replaceChildren(el('h3','家屬傳來的溫暖語音'));
+  if(!list.length)staffVoices.append(el('p','這位長輩目前沒有家屬語音。','muted'));
+  const player=el('audio');
+  player.controls=true;
+  player.hidden=true;
+  const feedback=el('p','','muted');
+  feedback.setAttribute('role','status');
+  for(const voice of list){
+    const title='播放語音 · '+fmt(voice.sent_at);
+    const play=button(title,async()=>{
+      play.disabled=true;
+      try {
+        const result=await api(urlFor(elder)+'&voice='+encodeURIComponent(voice.id));
+        if(voiceSignature!==signature||staffView.hidden)return;
+        if(staffAudioURL)URL.revokeObjectURL(staffAudioURL);
+        const bytes=Uint8Array.from(atob(result.audio),character=>character.charCodeAt(0));
+        staffAudioURL=URL.createObjectURL(new Blob([bytes],{type:result.mime}));
+        player.src=staffAudioURL;
+        player.hidden=false;
+        feedback.textContent=title;
+        await player.play().catch(()=>{feedback.textContent='已載入語音，請按播放器的播放鍵。';});
+      }catch(error){problem(feedback,error);}
+      finally{play.disabled=false;}
+    },'spaced');
+    staffVoices.append(play);
+  }
+  staffVoices.append(player,feedback);
+}
 let wasPaired=false;
 const pair=button('建立家屬配對連結',async()=>{
   const elder=byId('people').value;
@@ -137,7 +172,7 @@ const signOut=button('登出',()=>{
 });
 signOut.hidden=true;
 staffControls.append(signIn,pair,signOut);pair.hidden=true;signIn.hidden=true;
-staff.append(el('p','選擇示範個案，登入後建立專屬連結。家屬用手機開啟該連結，中心可在另一台裝置使用場域操作金鑰查看與回覆。','muted'),status,staffControls,linkBox,staffMessages);
+staff.append(el('p','選擇示範個案，登入後建立專屬連結。家屬用手機開啟該連結，中心可在另一台裝置使用場域操作金鑰查看與回覆。','muted'),status,staffControls,linkBox,staffMessages,staffVoices);
 staffView.querySelector('.hero').after(staff);
 async function refreshStaff(){
   if(staffView.hidden)return;
@@ -151,10 +186,13 @@ async function refreshStaff(){
     pair.textContent=result.paired?'更新家屬配對連結':'建立家屬配對連結';
     status.textContent=result.paired?'配對連結到期：'+fmt(result.expiresAt):'還沒有配對。請建立連結，再傳給家屬。';
     drawStaff(result.messages,elder);
+    drawVoices(result.voices||[],elder);
   }catch(error){
     if(generation!==requestGeneration)return;
     pair.hidden=true;signOut.hidden=true;signIn.hidden=error.status!==401;
     sigStaff='';staffMessages.replaceChildren();linkBox.replaceChildren();
+    voiceSignature='';staffVoices.replaceChildren();
+    if(staffAudioURL){URL.revokeObjectURL(staffAudioURL);staffAudioURL='';}
     problem(status,error);
   }
 }
@@ -180,6 +218,90 @@ form.onsubmit=async event=>{
   finally{send.disabled=!pairedElder;}
 };
 family.append(el('p','這裡的留言與中心回覆可以跨裝置同步。緊急事項請直接聯繫中心。','muted'),familyStatus,form,familyMessages);
+const voiceSection=el('section','','family-voices');
+const voiceStatus=el('p','','muted');
+voiceStatus.setAttribute('role','status');
+const uploadLabel=el('label','上傳音檔');
+const upload=el('input');
+upload.type='file';
+upload.accept='.m4a,.mp3,.wav,.webm,.ogg,.mp4,audio/*';
+uploadLabel.append(upload);
+const preview=el('audio');
+preview.controls=true;
+preview.hidden=true;
+const formats={m4a:'audio/mp4',mp4:'audio/mp4',mp3:'audio/mpeg',wav:'audio/wav',webm:'audio/webm',ogg:'audio/ogg'};
+let voiceDraft=null,previewURL='',recorder=null,recordTimeout;
+function setVoiceDraft(blob){
+  if(!blob?.size)return;
+  const mime=formats[blob.name?.split('.').at(-1).toLowerCase()]||blob.type.split(';')[0];
+  if(!Object.values(formats).includes(mime)||blob.size>512*1024){
+    voiceStatus.textContent='請使用 512 KB 以內的 M4A、MP3、WAV、WebM 或 Ogg 音檔。';
+    return;
+  }
+  if(previewURL)URL.revokeObjectURL(previewURL);
+  previewURL=URL.createObjectURL(new Blob([blob],{type:mime}));
+  preview.src=previewURL;
+  preview.hidden=false;
+  voiceDraft={blob,mime,id:crypto.randomUUID()};
+  sendVoice.disabled=false;
+  voiceStatus.textContent='可以先試聽，確認後再送給中心。';
+}
+upload.onchange=()=>setVoiceDraft(upload.files[0]);
+const record=button('開始錄音',async()=>{
+  if(recorder?.state==='recording'){recorder.stop();return;}
+  record.disabled=true;
+  let stream;
+  try {
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    if(familyView.hidden||voiceSection.hidden){
+      stream.getTracks().forEach(track=>track.stop());
+      return;
+    }
+    const parts=[];
+    recorder=new MediaRecorder(stream,{audioBitsPerSecond:64000});
+    recorder.ondataavailable=event=>{if(event.data.size)parts.push(event.data);};
+    recorder.onstop=()=>{
+      clearTimeout(recordTimeout);
+      stream.getTracks().forEach(track=>track.stop());
+      record.textContent='開始錄音';
+      setVoiceDraft(new Blob(parts,{type:recorder.mimeType}));
+    };
+    recorder.start();
+    record.textContent='停止錄音';
+    voiceStatus.textContent='錄音中，最多 15 秒。';
+    recordTimeout=setTimeout(()=>{if(recorder.state==='recording')recorder.stop();},15000);
+  }catch{
+    stream?.getTracks().forEach(track=>track.stop());
+    voiceStatus.textContent='目前無法錄音，可以改用上傳音檔。';
+  }finally{record.disabled=false;}
+});
+record.hidden=!window.MediaRecorder||!navigator.mediaDevices?.getUserMedia;
+const sendVoice=button('送出語音給中心',async()=>{
+  if(!pairedElder||!voiceDraft)return;
+  sendVoice.disabled=true;
+  const draft=voiceDraft;
+  try {
+    const bytes=new Uint8Array(await draft.blob.arrayBuffer());
+    let binary='';
+    for(const byte of bytes)binary+=String.fromCharCode(byte);
+    await api('/api/sync/family',{action:'voice',id:draft.id,mime:draft.mime,audio:btoa(binary)},invite);
+    if(voiceDraft===draft){
+      voiceDraft=null;
+      preview.pause();
+      preview.removeAttribute('src');
+      preview.hidden=true;
+      URL.revokeObjectURL(previewURL);
+      previewURL='';
+      upload.value='';
+    }
+    voiceStatus.textContent='語音已送給中心。';
+  }catch(error){problem(voiceStatus,error);}
+  finally{sendVoice.disabled=!voiceDraft;}
+},'primary');
+sendVoice.disabled=true;
+voiceSection.hidden=true;
+voiceSection.append(el('h3','傳一段溫暖語音'),record,uploadLabel,preview,sendVoice,voiceStatus);
+family.append(voiceSection);
 family.hidden=!invite;
 familyView.querySelector('.hero').after(family);
 function drawFamily(list){
@@ -200,17 +322,25 @@ async function refreshFamily(){
       select.dispatchEvent(new Event('change'));
     }
     pairedElder=result.elder;
+    voiceSection.hidden=false;
     familyView.classList.add('sync-connected');
     familyStatus.textContent='已配對 · '+select.querySelector('option[value="'+result.elder+'"]').textContent;
     send.disabled=false;
     drawFamily(result.messages);
   }catch(error){
     problem(familyStatus,error);
-    if(error.status===401){pairedElder='';send.disabled=true;sigFamily='';familyMessages.replaceChildren();}
+    if(error.status===401){pairedElder='';send.disabled=true;sigFamily='';familyMessages.replaceChildren();voiceSection.hidden=true;}
   }
 }
-byId('people').addEventListener('change',()=>{linkBox.replaceChildren();staffMessages.replaceChildren();sigStaff='';void refreshStaff();});
-byId('tab-staff').addEventListener('click',()=>void refreshStaff());
+byId('people').addEventListener('change',()=>{
+  linkBox.replaceChildren();staffMessages.replaceChildren();sigStaff='';
+  drawVoices([],byId('people').value);
+  void refreshStaff();
+});
+function stopFamilyRecording(){if(recorder?.state==='recording')recorder.stop();}
+byId('tab-staff').addEventListener('click',()=>{stopFamilyRecording();void refreshStaff();});
+byId('tab-audit').addEventListener('click',stopFamilyRecording);
+window.addEventListener('pagehide',stopFamilyRecording);
 byId('tab-family').addEventListener('click',()=>void refreshFamily());
 byId('go-message').addEventListener('click',event=>{
   if(!invite)return;

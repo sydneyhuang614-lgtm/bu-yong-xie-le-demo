@@ -724,21 +724,7 @@ function renderJournal(parent,v,interactive,demo=false){
       photo.loading='lazy';
       figure.append(photo,node('figcaption','模擬活動照片｜午後音樂活動'));
       moment.append(figure);
-      const voices=node('section','','family-voices');
-      voices.append(node('h3','聽聽家人的聲音'));
-      for(const number of [1,2]){
-        const title='語音 '+number;
-        const label=node('div');
-        const caption=node('p',title,'muted');
-        const player=node('audio');
-        player.controls=true;
-        player.preload='none';
-        player.src='./family-voice-'+number+'.m4a';
-        player.setAttribute('aria-label',title);
-        label.append(caption,player);
-        voices.append(label);
-      }
-      moment.append(voices);
+
     }
     attach(moment,'photo',v.photo);attach(moment,'audio',v.audio);
     if(interactive){
@@ -1114,9 +1100,27 @@ $('publish').onclick=()=>{
   $('dialog').close();preview=null;renderReview();
   if(persist())notify('聯絡簿已發布到示範家屬端。');
 };
+function voiceDemo(){
+      const voices=node('section','','family-voices');
+      voices.append(node('h2','溫暖語音示範'));
+      for(const number of [1,2]){
+        const title='示範語音 '+number;
+        const label=node('div');
+        const caption=node('p',title,'muted');
+        const player=node('audio');
+        player.controls=true;
+        player.preload='none';
+        player.src='./family-voice-'+number+'.m4a';
+        player.setAttribute('aria-label',title);
+        label.append(caption,player);
+        voices.append(label);
+      }
+      return voices;
+}
+$('staff').querySelector('.hero').after(voiceDemo());
 function switchView(next){
   stopSummarySpeech();
-  $('family-content').querySelectorAll('.family-voices audio').forEach(player=>player.pause());
+  document.querySelectorAll('.family-voices audio').forEach(player=>player.pause());
   view=next;
   for(const key of ['staff','family','audit']){
     $(key).hidden=key!==view;
@@ -1128,9 +1132,9 @@ function switchView(next){
   if(view==='audit')renderAudit();
   window.scrollTo(0,0);
 }
-$('family-content').addEventListener('play',event=>{
+document.addEventListener('play',event=>{
   if(event.target.tagName!=='AUDIO')return;
-  $('family-content').querySelectorAll('audio').forEach(player=>{
+  document.querySelectorAll('#family-content audio,.family-voices audio').forEach(player=>{
     if(player!==event.target)player.pause();
   });
 },true);
