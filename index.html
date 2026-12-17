@@ -45,20 +45,6 @@ header.top .wrap nav{order:1}@media(min-width:761px){header.top .wrap nav{order:
 <script defer src="./sync-client.js"></script>
 </head>
 <body>
-<!-- 登入畫面（示範用） -->
-<div id="login-overlay" style="position:fixed;inset:0;background:#f1f6fa;z-index:100;display:flex;align-items:center;justify-content:center;padding:1rem;">
-  <div class="card" style="width:min(420px,100%);">
-    <div class="brand" style="margin-bottom:1rem;"><span class="mark">冊</span><div><strong>簿用寫了</strong><small>請先登入</small></div></div>
-    <h2 style="margin-bottom:.8rem;">家屬登入</h2>
-    <p class="muted" style="margin-bottom:1rem;">登入後可進行簽到，後臺可查看簽到紀錄。</p>
-    <form id="login-form">
-      <label>帳號<input id="login-user" type="text" autocomplete="username" required></label>
-      <label>密碼<input id="login-pass" type="password" autocomplete="current-password" required></label>
-      <button type="submit" class="primary" style="width:100%;margin-top:.5rem;">登入</button>
-    </form>
-    <p id="login-error" class="note flagged" hidden style="margin-top:.8rem;"></p>
-  </div>
-</div>
 <header class="top"><div class="wrap">
  <div class="brand"><span class="mark" aria-hidden="true">冊</span><div><strong>簿用寫了</strong><small>高效顧 · 智慧電子聯絡簿</small></div><span class="tag">虛構資料示範</span></div>
  <nav aria-label="示範角色切換"><button id="tab-staff" type="button" data-view="staff" aria-current="page">場域人員端</button><button id="tab-family" type="button" data-view="family">家屬端</button><button id="tab-audit" type="button" data-view="audit">發布紀錄</button></nav>
@@ -121,7 +107,7 @@ header.top .wrap nav{order:1}@media(min-width:761px){header.top .wrap nav{order:
   <section class="card"><h2>每日摘要</h2><p class="muted">由已填寫欄位整理。發布前可修改，請核對內容。</p><label>摘要文字<textarea id="summary" rows="5" maxlength="2000" placeholder="填寫照顧紀錄後產生摘要"></textarea></label><p id="summary-state" class="muted"></p><div class="row spaced"><button id="generate" type="button">產生每日摘要</button><button id="save" type="button">儲存草稿</button><button id="preview" class="primary" type="button">預覽並發布</button></div></section>
  </div>
  <aside>
-  <section class="card"><h2>發布前核對</h2><div id="staff-review"></div><details><summary>查看資料處理範圍與隱私防火牆</summary><p>家屬預覽採固定欄位，只帶入本次要分享的照顧紀錄。個案內部備註、證號和完整病歷號皆未納入新版示範資料。</p><p>本示範內建<strong>隱私防火牆</strong>：發布前會自動掃描自由文字中是否含身分證字號、手機、Email、長數字串等常見個資模式，並提示警告。請只使用虛構資料。</p><p>家屬登入後可進行「今日簽到」，簽到紀錄會顯示在此區塊供後臺查看。正式系統需由後端驗證身分及個案授權，並搭配加密與存取控制。此頁示範角色切換，資料儲存在目前瀏覽器。</p></details></section>
+  <section class="card"><h2>發布前核對</h2><div id="staff-review"></div><details><summary>查看資料處理範圍與隱私防火牆</summary><p>家屬預覽採固定欄位，只帶入本次要分享的照顧紀錄。個案內部備註、證號和完整病歷號皆未納入新版示範資料。</p><p>本示範內建<strong>隱私防火牆</strong>：發布前會自動掃描自由文字中是否含身分證字號、手機、Email、長數字串等常見個資模式，並提示警告。請只使用虛構資料。</p><p>家屬可直接進行「今日簽到」，簽到紀錄會顯示在此區塊供後臺查看。正式系統需由後端驗證身分及個案授權，並搭配加密與存取控制。此頁示範角色切換，資料儲存在目前瀏覽器。</p></details></section>
   <section class="card"><h2>家屬回饋</h2><div id="feedback" aria-live="polite"></div></section>
   <section class="card"><h2>家屬交代事項</h2><div id="staff-messages"></div></section>
  </aside>
@@ -135,7 +121,7 @@ header.top .wrap nav{order:1}@media(min-width:761px){header.top .wrap nav{order:
  <div class="hero"><h1>示範發布紀錄</h1><p>查看本機版本與家屬回覆。</p></div>
  <section class="card"><h2>版本與回覆</h2><div id="audit-list"></div></section>
 </section>
-<p class="footer">請只使用虛構資料。內建隱私防火牆會掃描可能個資外洩風險。家屬登入後可簽到，後臺可查看簽到紀錄。照顧草稿存在本機瀏覽器，配對留言與中心回覆可跨裝置同步。</p>
+<p class="footer">請只使用虛構資料。內建隱私防火牆會掃描可能個資外洩風險。家屬可直接簽到，後臺可查看簽到紀錄。照顧草稿存在本機瀏覽器，配對留言與中心回覆可跨裝置同步。</p>
 </main>
 <dialog id="guide" aria-labelledby="guide-title">
  <div class="between"><h2 id="guide-title">操作教學</h2><form method="dialog"><button type="submit">關閉教學</button></form></div>
@@ -150,7 +136,7 @@ header.top .wrap nav{order:1}@media(min-width:761px){header.top .wrap nav{order:
  </section>
  <section id="guide-panel-staff">
   <h3>照服員建檔與發布</h3>
-  <ol class="guide-steps"><li>在「場域人員端」選擇長輩，填寫飲水、量測、用餐、活動與心情。量測欄請核對本次實測數值再儲存。</li><li>有事需要家屬協助時，填寫事項與期限。想分享生活片刻時，寫在「今天，想和您分享」。</li><li>按「產生每日摘要」，核對內容後按「預覽並發布」，確認長輩、收件家屬與附件授權。</li><li>要測試跨裝置留言，請登入後建立該長輩的家屬配對連結，在「跨裝置家屬留言」查看並回覆。</li></ol>
+  <ol class="guide-steps"><li>在「場域人員端」選擇長輩，填寫飲水、量測、用餐、活動與心情。量測欄請核對本次實測數值再儲存。</li><li>有事需要家屬協助時，填寫事項與期限。想分享生活片刻時，寫在「今天，想和您分享」。</li><li>按「產生每日摘要」，核對內容後按「預覽並發布」，確認長輩、收件家屬與附件授權。</li><li>要測試跨裝置留言，請建立該長輩的家屬配對連結，在「跨裝置家屬留言」查看並回覆。</li></ol>
  </section>
  <section id="guide-panel-family" hidden>
   <h3>家屬查看、朗讀與回覆</h3>
@@ -166,41 +152,6 @@ header.top .wrap nav{order:1}@media(min-width:761px){header.top .wrap nav{order:
 <div id="status" class="toast" role="status" hidden></div>
 <script>
 'use strict';
-// === 登入邏輯（示範） ===
-const LOGIN_USER = 'Communication Book';
-const LOGIN_PASS = '123456789';
-const loginOverlay = document.getElementById('login-overlay');
-const loginForm = document.getElementById('login-form');
-const loginError = document.getElementById('login-error');
-function checkLogin() {
-  try {
-    if (sessionStorage.getItem('care-logged-in') === '1') {
-      loginOverlay.style.display = 'none';
-      return true;
-    }
-  } catch {}
-  loginOverlay.style.display = 'flex';
-  return false;
-}
-loginForm.onsubmit = (e) => {
-  e.preventDefault();
-  const user = document.getElementById('login-user').value.trim();
-  const pass = document.getElementById('login-pass').value;
-  if (user === LOGIN_USER && pass === LOGIN_PASS) {
-    try { sessionStorage.setItem('care-logged-in', '1'); } catch {}
-    loginOverlay.style.display = 'none';
-    loginError.hidden = true;
-    // 登入成功後可觸發初始化
-    if (typeof loadStaff === 'function') loadStaff();
-  } else {
-    loginError.textContent = '帳號或密碼錯誤，請再試一次。';
-    loginError.hidden = false;
-  }
-};
-// 頁面載入時檢查登入
-document.addEventListener('DOMContentLoaded', checkLogin);
-// 若已載入也立即檢查
-if (document.readyState !== 'loading') checkLogin();
 const $ = id => document.getElementById(id);
 const people = {
   lin:{name:'林秀美 奶奶',code:'SC-201',recipient:'林家家屬'},
@@ -1230,5 +1181,6 @@ if(checkinBtn){
 </script>
 </body>
 </html>
+
 
 
