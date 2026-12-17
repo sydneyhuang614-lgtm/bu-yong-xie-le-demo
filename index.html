@@ -114,7 +114,17 @@ header.top .wrap nav{order:1}@media(min-width:761px){header.top .wrap nav{order:
  </div>
 </section>
 <section id="family" class="family" hidden>
- <div class="hero"><div class="between"><div><h1>今日聯絡簿</h1><p id="family-name"></p></div><div class="row"><button id="family-checkin" type="button" class="primary">今日簽到</button><button id="go-message" type="button">想交代中心的事</button><button id="read-summary" type="button">語音朗讀</button><button id="family-demo" type="button" aria-pressed="false">開啟展示資料</button><button id="guide-family" type="button">操作教學</button></div></div></div>
+ <div class="hero"><div class="between"><div><h1>今日聯絡簿</h1><p id="family-name"></p></div><div class="row"><button id="family-checkin" type="button" class="primary">今日簽到</button><button id="family-record" type="button">開始錄音</button><button id="go-message" type="button">想交代中心的事</button><button id="read-summary" type="button">語音朗讀</button><button id="family-demo" type="button" aria-pressed="false">開啟展示資料</button><button id="guide-family" type="button">操作教學</button></div></div></div>
+ <div id="family-record-panel" class="card" hidden>
+  <h3>家屬錄音</h3>
+  <p class="muted">點擊按鈕開始／停止錄音（最多 30 秒）。錄音會儲存並可讓後臺查看。</p>
+  <div class="row spaced">
+   <button id="record-toggle" type="button" class="primary">開始錄音</button>
+   <button id="record-clear" type="button">清除錄音</button>
+  </div>
+  <audio id="family-record-player" controls class="spaced" hidden></audio>
+  <p id="record-status" class="muted" role="status"></p>
+ </div>
  <div id="family-content"></div>
 </section>
 <section id="audit" hidden>
@@ -611,6 +621,18 @@ function renderReview(){
     parent.append(box);
   } else {
     parent.append(node('p','今日尚無家屬簽到紀錄。','muted'));
+  }
+  // 家屬錄音
+  const rec = entry().familyRecording;
+  if(rec && rec.data){
+    const box=node('div','','note');
+    box.append(node('p','家屬錄音 · ' + (rec.time||''), 'tag'));
+    const audio=node('audio');
+    audio.controls = true;
+    audio.src = rec.data;
+    audio.style.width = '100%';
+    box.append(audio);
+    parent.append(box);
   }
   renderFeedback();
   renderStaffMessages();
@@ -1173,10 +1195,103 @@ if(checkinBtn){
     e.checkins.push({time: now, note: '家屬已簽到'});
     if(persist()){
       notify('已完成今日簽到，後臺可查看此紀錄。');
-      renderReview(); // 更新後臺顯示
+      renderReview();
     }
   };
 }
+
+// === 家屬錄音功能 ===
+const recordPanel = $('family-record-panel');
+const recordToggle = $('record-toggle');
+const recordClear = $('record-clear');
+const recordPlayer = $('family-record-player');
+const recordStatus = $('record-status');
+const familyRecordBtn = $('family-record');
+let mediaRecorder = null;
+let recordedChunks = [];
+let isRecording = false;
+
+if(familyRecordBtn){
+  familyRecordBtn.onclick = () => {
+    recordPanel.hidden = !recordPanel.hidden;
+    if(!recordPanel.hidden) recordPanel.scrollIntoView({behavior:'smooth'});
+  };
+}
+
+function loadExistingRecording(){
+  const e = entry();
+  if(e.familyRecording && e.familyRecording.data){
+    recordPlayer.src = e.familyRecording.data;
+    recordPlayer.hidden = false;
+    recordStatus.textContent = '已有錄音 · ' + (e.familyRecording.time || '');
+  } else {
+    recordPlayer.hidden = true;
+    recordPlayer.removeAttribute('src');
+    recordStatus.textContent = '';
+  }
+}
+
+if(recordToggle){
+  recordToggle.onclick = async () => {
+    if(isRecording){
+      mediaRecorder.stop();
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+      recordedChunks = [];
+      mediaRecorder = new MediaRecorder(stream);
+      mediaRecorder.ondataavailable = (e) => { if(e.data.size) recordedChunks.push(e.data); };
+      mediaRecorder.onstop = () => {
+        stream.getTracks().forEach(t => t.stop());
+        isRecording = false;
+        recordToggle.textContent = '開始錄音';
+        const blob = new Blob(recordedChunks, {type: mediaRecorder.mimeType || 'audio/webm'});
+        const reader = new FileReader();
+        reader.onload = () => {
+          const e = entry();
+          e.familyRecording = {data: reader.result, time: clock(), mime: blob.type};
+          if(persist()){
+            recordPlayer.src = reader.result;
+            recordPlayer.hidden = false;
+            recordStatus.textContent = '錄音已儲存 · ' + clock();
+            notify('錄音已儲存，後臺可查看。');
+            renderReview();
+          }
+        };
+        reader.readAsDataURL(blob);
+      };
+      mediaRecorder.start();
+      isRecording = true;
+      recordToggle.textContent = '停止錄音';
+      recordStatus.textContent = '錄音中…（最多 30 秒）';
+      setTimeout(() => { if(isRecording) mediaRecorder.stop(); }, 30000);
+    } catch(err) {
+      recordStatus.textContent = '無法開啟麥克風，請確認權限。';
+      notify('無法錄音，請允許麥克風權限。', true);
+    }
+  };
+}
+
+if(recordClear){
+  recordClear.onclick = () => {
+    const e = entry();
+    delete e.familyRecording;
+    if(persist()){
+      recordPlayer.hidden = true;
+      recordPlayer.removeAttribute('src');
+      recordStatus.textContent = '已清除錄音。';
+      renderReview();
+    }
+  };
+}
+
+// 切換到家屬端時載入已有錄音
+const origSwitch = switchView;
+switchView = function(next){
+  origSwitch(next);
+  if(next === 'family') setTimeout(loadExistingRecording, 50);
+};
 
 </script>
 </body>
