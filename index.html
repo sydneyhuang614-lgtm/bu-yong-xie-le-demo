@@ -134,6 +134,7 @@ header.top .wrap nav{order:1}@media(min-width:761px){header.top .wrap nav{order:
   <video id="guide-video" class="guide-video" controls playsinline preload="metadata" aria-label="簿用寫了操作教學影片" src="./operation-guide.mp4"></video>
   <div class="row">
    <button id="guide-step-play" class="primary" type="button">播放這一步</button>
+   <button id="guide-full-play" type="button">從頭播放完整影片</button>
    <button id="guide-step-prev" type="button">上一步</button>
    <button id="guide-step-next" type="button">下一步</button>
   </div>
@@ -979,12 +980,14 @@ const guideSteps={
   ]
 };
 let guideRole='staff',guideStepIndex=0,guideStepDone=false;
+let guideFull=false;
 const guidePosition={staff:0,family:0};
 const activeGuideStep=()=>guideSteps[guideRole][guideStepIndex];
 function seekGuideStep(){
-  if(guideVideo.readyState>=1)guideVideo.currentTime=activeGuideStep().start;
+  if(guideVideo.readyState>=1)guideVideo.currentTime=guideFull?0:activeGuideStep().start;
 }
 function selectGuideStep(index){
+  guideFull=false;
   guideVideo.pause();
   guideStepIndex=index;
   guidePosition[guideRole]=index;
@@ -1008,14 +1011,22 @@ function completeGuideStep(){
 guideVideo.addEventListener('loadedmetadata',seekGuideStep);
 guideVideo.addEventListener('play',()=>{
   familyGuideVideo.pause();
+  if(guideFull){
+    $('guide-step-play').textContent='暫停';
+    return;
+  }
   const {start,end}=activeGuideStep();
   if(guideStepDone||guideVideo.currentTime<start||guideVideo.currentTime>=end)seekGuideStep();
   guideStepDone=false;
   $('guide-step-play').textContent='暫停';
   $('guide-step-status').textContent='';
 });
-guideVideo.addEventListener('pause',()=>{if(!guideStepDone)$('guide-step-play').textContent='播放這一步';});
+guideVideo.addEventListener('pause',()=>{
+  if(guideFull)$('guide-step-play').textContent='繼續播放';
+  else if(!guideStepDone)$('guide-step-play').textContent='播放這一步';
+});
 guideVideo.addEventListener('timeupdate',()=>{
+  if(guideFull)return;
   const {start,end}=activeGuideStep();
   if(guideVideo.paused||guideVideo.seeking)return;
   if(guideVideo.currentTime<start){seekGuideStep();return;}
@@ -1024,13 +1035,27 @@ guideVideo.addEventListener('timeupdate',()=>{
     guideVideo.currentTime=end-.25;
   }
 });
-guideVideo.addEventListener('ended',completeGuideStep);
+guideVideo.addEventListener('ended',()=>{
+  if(!guideFull){completeGuideStep();return;}
+  $('guide-step-play').textContent='重播完整影片';
+  $('guide-step-status').textContent='完整影片已播完。';
+});
+$('guide-full-play').onclick=()=>{
+  guideFull=true;
+  guideStepDone=false;
+  $('guide-step-count').textContent='';
+  $('guide-step-title').textContent='完整操作教學';
+  $('guide-step-status').textContent='影片依序包含家屬端和場域人員端。';
+  seekGuideStep();
+  if(guideVideo.paused)$('guide-step-play').onclick();
+};
 $('guide').addEventListener('close',()=>{
   guideVideo.pause();
   familyGuideVideo.pause();
 });
 $('guide-step-play').onclick=()=>{
   if(!guideVideo.paused){guideVideo.pause();return;}
+  if(guideFull&&guideVideo.ended)seekGuideStep();
   guideVideo.play().catch(()=>{$('guide-step-status').textContent='目前無法播放，請再試一次。';});
 };
 $('guide-step-prev').onclick=()=>selectGuideStep(guideStepIndex-1);
